@@ -1,6 +1,6 @@
 # Session state (auto-saved — last known reality)
 
-_Updated: 2026-12-16 19:32:09_  ·  branch: `claude/sleepy-darwin-rutj75`
+_Updated: 2026-12-16 19:36:58_  ·  branch: `claude/sleepy-darwin-rutj75`
 
 ## Uncommitted changes
 ```
@@ -9,12 +9,14 @@ _Updated: 2026-12-16 19:32:09_  ·  branch: `claude/sleepy-darwin-rutj75`
 
 Diff stat:
 ```
- .anchor/session-state.md | 18 +-----------------
- 1 file changed, 1 insertion(+), 17 deletions(-)
+ .anchor/session-state.md | 19 +------------------
+ 1 file changed, 1 insertion(+), 18 deletions(-)
 ```
 
 ## Recent commits
 ```
+75a7332 fix: rename MCP server entry to gateway-server
+904001f chore: update session state checkpoint
 e92a7fc feat: initialize Weaver Engine — memory files + agentmemory MCP gateway
 d10f455 chore: update session state checkpoint
 a7d8444 chore: update session state checkpoint
