@@ -1,0 +1,26 @@
+# CLAUDE.md
+
+<!-- handoff:learnings:begin -->
+## Session Learnings (auto-updated by handoff)
+
+### Implicit Rules
+- Dev branch: claude/sleepy-darwin-rutj75 — all commits go here, never main.
+- MCP server canonical name: TGS (The Gateway Server) — never 'agentmemory' or 'gateway-server'.
+- agentmemory-mcp globally installed at /opt/node22/lib/node_modules/@agentmemory/mcp.
+- Stop hook enforces no uncommitted/unpushed files — always git add + commit + push before session end.
+- tools/.auth_config.json is gitignored — never commit the hashed master passphrase.
+- The Weaver Engine four pillars: Gateway, Modules Weaver, Memory Weaver / The Library, Lollipop.
+- TITANS daemon runs on Mac at 127.0.0.1:8766; Library gateway has been down since Nov 24 2026.
+- 08-AGENTS workspace lives on Mac at /Users/reeazmahmud/THE-WEAVER-ENGINE-WORKSPACE/THE-WEAVER-ENGINE-V4.0.1-LATEST/UNIVERSAL-MODULES-WEAVER/08-AGENTS.
+- Survey rule: nothing is built, modified, or authorized by a survey document — each agent step needs explicit go.
+
+### Key Decisions
+- Decision: Name system 'The Weaver Engine' — Reason: User's chosen name for overall agent+memory orchestration.
+- Decision: MCP server named TGS (The Gateway Server) — Reason: User rejected 'agentmemory' and 'gateway-server'; settled on TGS. Registered in /root/.claude/settings.json as mcpServers.TGS.
+- Decision: agentmemory v0.9.37 as semantic backend (Librarian) — Reason: BM25+vector+graph hybrid search; globally installed via npm.
+- Decision: memory/FACTS.md as persistent ground truth, memory/decisions.md as ADL — Reason: Broken startup hook references; now fixed by creating both files.
+- Decision: 3-tier admin auth in password generator — Reason: User specified fingerprint/MacBook/iOS/iCloud auth. Implemented Touch ID (pyobjc) → iCloud Keychain (security CLI) → SHA-256 master passphrase in gitignored .auth_config.json.
+- Decision: Deferred Ollama integration and AI Agent Lord — Reason: Marked as roadmap; not yet authorized.
+- Decision: 08-AGENTS survey filed to memory/08-AGENTS-production-readiness.md — Reason: Scout's 12-04-2026 survey of 40 agent workspaces; 0 production-ready; critical context for Weaver Engine planning.
+
+<!-- handoff:learnings:end -->
