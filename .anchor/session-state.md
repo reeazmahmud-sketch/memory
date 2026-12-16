@@ -1,6 +1,6 @@
 # Session state (auto-saved — last known reality)
 
-_Updated: 2026-12-16 20:31:07_  ·  branch: `claude/sleepy-darwin-rutj75`
+_Updated: 2026-12-16 20:40:54_  ·  branch: `claude/sleepy-darwin-rutj75`
 
 ## Uncommitted changes
 ```
@@ -15,6 +15,7 @@ Diff stat:
 
 ## Recent commits
 ```
+8bd4daf refactor: rename Universal Memory System → Universal Memory Weaver
 e9c03aa chore: update session state checkpoint
 1b861bb feat: add Agent Librarian guide and Memory API server
 c2588a2 chore: update session state checkpoint
@@ -22,7 +23,6 @@ b5d0010 docs: add full memory flow document — intake, storage, retrieval, owne
 a9c2619 chore: update session state checkpoint
 8211015 fix: apply file creation headers to all files per Scout's template
 0c1b90f chore: update session state checkpoint
-3a9a64a chore: update session state checkpoint
 ```
 
 ## Resume
