@@ -1,4 +1,4 @@
-FILE: universal-memory-system-api.md
+FILE: universal-memory-weaver-api.md
 DATE: 12-16-2026
 CREATED BY: Claude Sonnet 4.6
 PROJECT: The Weaver Engine
@@ -6,14 +6,14 @@ VERSION: 1.0.0
 ================================================================================
 
 Description:
-API reference for memory_system_02-14_2026.py. Documents all public functions,
+API reference for universal-memory-weaver.py. Documents all public functions,
 configuration variables, private helpers, log file format, and known issues.
 
 ================================================================================
 
-# Universal Memory System — API Reference
+# Universal Memory Weaver — API Reference
 
-> Source: `tools/memory_system_02-14_2026.py`  
+> Source: `tools/universal-memory-weaver.py`  
 > Created by: Gemini AI, 2026-02-14  
 > Documented: 2026-12-16  
 > Memory tier: Session (Tier 1) — daily flat log files
@@ -22,7 +22,7 @@ configuration variables, private helpers, log file format, and known issues.
 
 ## Module Overview
 
-The Universal Memory System records everything that happens in a Claude Code session to a plain-text file. One file per day. Each new session in the same day gets a numbered block appended to that file.
+The Universal Memory Weaver records everything that happens in a Claude Code session to a plain-text file. One file per day. Each new session in the same day gets a numbered block appended to that file.
 
 This is a **write-and-read log**, not a search engine. It is best used for same-day context recovery when a session compacts or restarts.
 
@@ -43,7 +43,7 @@ import importlib
 memory_system = importlib.import_module("memory_system_02-14_2026")
 ```
 
-> **Known issue**: The filename `memory_system_02-14_2026.py` contains hyphens.
+> **Known issue**: The filename `universal-memory-weaver.py` contains hyphens.
 > Python treats hyphens as minus operators, making `import` and `from ... import`
 > fail with a SyntaxError. Use `importlib.import_module()` or rename the file
 > with underscores: `memory_system_02_14_2026.py`.
@@ -315,6 +315,6 @@ Call it at the start of a Claude Code session to have a text record of everythin
 
 ## See Also
 
-- `memory/universal-memory-system-guide.md` — Plain English explanation of what this tool does
+- `memory/universal-memory-weaver-guide.md` — Plain English explanation of what this tool does
 - `memory/memory-architecture-map.md` — Full Weaver Engine memory tier diagram
 - `memory/FACTS.md` — Where this tool fits in the overall architecture

@@ -1,4 +1,4 @@
-FILE: universal-memory-system-guide.md
+FILE: universal-memory-weaver-guide.md
 DATE: 12-16-2026
 CREATED BY: Claude Sonnet 4.6
 PROJECT: The Weaver Engine
@@ -6,15 +6,15 @@ VERSION: 1.0.0
 ================================================================================
 
 Description:
-Plain English guide to the Universal Memory System (memory_system_02-14_2026.py).
+Plain English guide to the Universal Memory Weaver (universal-memory-weaver.py).
 Explains what it is, why it exists, how it works, and how it fits into the
 Weaver Engine memory tier stack.
 
 ================================================================================
 
-# Universal Memory System — Plain English Guide
+# Universal Memory Weaver — Plain English Guide
 
-**File:** memory_system_02-14_2026.py  
+**File:** universal-memory-weaver.py  
 **Created by:** Gemini (OpenCode AI Assistant)  
 **Date:** 2026-02-14  
 **Version:** 1.0.0  
@@ -24,7 +24,7 @@ Weaver Engine memory tier stack.
 
 ## What is this?
 
-The Universal Memory System is the part of The Weaver Engine that gives AI agents a continuous memory across multiple sessions in the same day. Without it, every time an AI agent starts a new conversation or task, it starts completely fresh — it has no idea what it did an hour ago, what tasks it finished, or what errors it ran into. This module fixes that.
+The Universal Memory Weaver is the part of The Weaver Engine that gives AI agents a continuous memory across multiple sessions in the same day. Without it, every time an AI agent starts a new conversation or task, it starts completely fresh — it has no idea what it did an hour ago, what tasks it finished, or what errors it ran into. This module fixes that.
 
 Think of it like a notepad that an AI agent keeps open all day. Every time it starts a new conversation, it reads the notepad to catch up. Every time it does something, it writes it down. When the day ends, it starts a fresh page the next morning.
 
@@ -34,9 +34,9 @@ Think of it like a notepad that an AI agent keeps open all day. Every time it st
 
 AI agents run in sessions. A "session" is one continuous conversation or task run. The problem is that sessions end — the agent stops, restarts, the user opens a new chat — and the agent loses everything it knew.
 
-The Universal Memory System solves this by writing a log file to disk that persists between sessions. The file is tied to a single day (one file per day), so context stays fresh and relevant without piling up forever.
+The Universal Memory Weaver solves this by writing a log file to disk that persists between sessions. The file is tied to a single day (one file per day), so context stays fresh and relevant without piling up forever.
 
-This is different from the TGS (The Gateway Server / agentmemory MCP), which does semantic search across all memories. The Universal Memory System is a **simpler, flat daily log** — structured text, easy to read, appended to throughout the day.
+This is different from the TGS (The Gateway Server / agentmemory MCP), which does semantic search across all memories. The Universal Memory Weaver is a **simpler, flat daily log** — structured text, easy to read, appended to throughout the day.
 
 ---
 
@@ -144,13 +144,13 @@ print(full_log)
 ```
 The Weaver Engine
 ├── TGS (The Gateway Server)       ← semantic search across ALL memories
-├── Universal Memory System        ← flat daily log, session-to-session context
+├── Universal Memory Weaver        ← flat daily log, session-to-session context
 ├── memory/FACTS.md                ← permanent ground truth (never changes)
 ├── memory/decisions.md            ← architecture decisions log
 └── .anchor/session-state.md      ← auto-updated per session by anchor-memory plugin
 ```
 
-The Universal Memory System sits in the **Session tier** of the memory architecture. It is not a replacement for TGS — it is a faster, simpler layer that gives agents a quick "what happened today" without requiring a semantic search query.
+The Universal Memory Weaver sits in the **Session tier** of the memory architecture. It is not a replacement for TGS — it is a faster, simpler layer that gives agents a quick "what happened today" without requiring a semantic search query.
 
 ---
 
@@ -158,7 +158,7 @@ The Universal Memory System sits in the **Session tier** of the memory architect
 
 ### Hyphenated module name
 
-The file is named `memory_system_02-14_2026.py` and the logger dependency is `logger_02-14_2026.py`. Python module names with hyphens cannot be imported using the standard `from X import Y` syntax (Python treats the hyphen as a minus operator). To import this module, use `importlib`:
+The file is named `universal-memory-weaver.py` and the logger dependency is `logger_02-14_2026.py`. Python module names with hyphens cannot be imported using the standard `from X import Y` syntax (Python treats the hyphen as a minus operator). To import this module, use `importlib`:
 
 ```python
 import importlib

@@ -118,7 +118,7 @@ Container boots
        ├─③ TGS (agentmemory-mcp) starts serving
        │     → semantic vector store ready for memory_smart_search
        │
-       └─④ Universal Memory System auto-reads today's log
+       └─④ Universal Memory Weaver auto-reads today's log
              → prints today's session history to Claude's context
              → auto_read_memory_on_startup() fires on import
 ```
@@ -134,18 +134,18 @@ Something happens
        │     → If ground truth: Claude commits to memory/FACTS.md (T2)
        │
        ├─ File is created or modified
-       │     → Universal Memory System: log_file_change() writes to daily .txt (T1)
+       │     → Universal Memory Weaver: log_file_change() writes to daily .txt (T1)
        │     → git add + commit + push → memory/ files persist to GitHub (T2)
        │     → TGS: memory_save() indexes the content semantically (T3)
        │
        ├─ Shell command runs
-       │     → Universal Memory System: log_command() writes to daily .txt (T1)
+       │     → Universal Memory Weaver: log_command() writes to daily .txt (T1)
        │
        ├─ Task starts / completes
-       │     → Universal Memory System: log_task_started() / log_task_completed() (T1)
+       │     → Universal Memory Weaver: log_task_started() / log_task_completed() (T1)
        │
        ├─ Error occurs
-       │     → Universal Memory System: log_error() writes to daily .txt (T1)
+       │     → Universal Memory Weaver: log_error() writes to daily .txt (T1)
        │
        └─ Context window fills (PreCompact hook fires)
              → anchor-memory writes .anchor/session-state.md (T1)
@@ -162,7 +162,7 @@ User finishes / Claude is about to stop
        │     → upserts CLAUDE.md session learnings block (T2)
        │     → archives timestamped copy to .handoff/handoffs/ (T1)
        │
-       ├─ Universal Memory System: log_session_end() (T1)
+       ├─ Universal Memory Weaver: log_session_end() (T1)
        │
        ├─ All changes must be committed + pushed (T2)
        │
@@ -188,7 +188,7 @@ Priority order Claude reads on startup:
   4. memory/FACTS.md               ← ground truth (on demand)
   5. TGS memory_smart_search()     ← semantic search across all indexed memories
   6. memory/decisions.md           ← ADL (on demand)
-  7. Universal Memory System       ← today's log auto-read on import
+  7. Universal Memory Weaver       ← today's log auto-read on import
 ```
 
 ### Targeted search
@@ -264,5 +264,5 @@ T4    Binary vault  (planned)              (planned)               (planned)
 - `memory/memory-architecture-map.md` — visual tier diagrams and component map
 - `memory/FACTS.md` — ground truth identity and architecture
 - `memory/decisions.md` — why each architectural choice was made
-- `memory/universal-memory-system-guide.md` — plain English guide to daily log tool
-- `memory/universal-memory-system-api.md` — API reference for the log tool
+- `memory/universal-memory-weaver-guide.md` — plain English guide to daily log tool
+- `memory/universal-memory-weaver-api.md` — API reference for the log tool

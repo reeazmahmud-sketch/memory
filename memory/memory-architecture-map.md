@@ -57,7 +57,7 @@ The Weaver Engine is the memory and agent orchestration system that keeps contex
 │  Lifetime: Until next git commit/push                                       │
 │  Search:   None (file read)                                                 │
 │  Plugins:  context-auto-handoff (96328962) + anchor-memory (63003d0a)      │
-│  Also:     tools/memory_system_02-14_2026.py — flat daily log files        │
+│  Also:     tools/universal-memory-weaver.py — flat daily log files        │
 │            (one .txt file per day, session blocks appended)                 │
 └─────────────────────────────────────────────────────────────────────────────┘
               │
@@ -71,8 +71,8 @@ The Weaver Engine is the memory and agent orchestration system that keeps contex
 │    memory/FACTS.md              — persistent ground truth                   │
 │    memory/decisions.md          — architecture decision log                 │
 │    memory/08-AGENTS-production-readiness.md — agent workspace survey        │
-│    memory/universal-memory-system-guide.md  — plain English guide           │
-│    memory/universal-memory-system-api.md    — API reference                 │
+│    memory/universal-memory-weaver-guide.md  — plain English guide           │
+│    memory/universal-memory-weaver-api.md    — API reference                 │
 │    memory/memory-architecture-map.md        — this file                     │
 └─────────────────────────────────────────────────────────────────────────────┘
               │
@@ -114,7 +114,7 @@ GitHub Repo: reeazmahmud-sketch/memory
 │   └── *.md             ← Reference docs, surveys, guides
 │
 ├── tools/               ← Scripts and utilities
-│   ├── memory_system_02-14_2026.py  ← Session Tier 1 daily log tool
+│   ├── universal-memory-weaver.py  ← Session Tier 1 daily log tool
 │   └── password-generator.py        ← 3-tier admin auth tool
 │
 ├── .handoff/            ← Session handoff files (Tier 1)
@@ -182,7 +182,7 @@ Claude session
      │
      ├─ [Session] ──→ .handoff/handoff.md (on /handoff-save)
      │             ─→ .anchor/session-state.md (on PreCompact hook)
-     │             ─→ daily .txt log (via memory_system_02-14_2026.py)
+     │             ─→ daily .txt log (via universal-memory-weaver.py)
      │
      ├─ [Long-term] → memory/*.md (git commit + push)
      │
@@ -209,16 +209,16 @@ New Claude session starts
 
 ---
 
-## Universal Memory System Integration
+## Universal Memory Weaver Integration
 
-The Universal Memory System (`tools/memory_system_02-14_2026.py`) is a **Tier 1 Session** tool. It writes flat `.txt` log files — one per day — that record every command, task, file change, and error within a session.
+The Universal Memory Weaver (`tools/universal-memory-weaver.py`) is a **Tier 1 Session** tool. It writes flat `.txt` log files — one per day — that record every command, task, file change, and error within a session.
 
 ```
 Relationship to other tiers:
 
 Tier 1 (Session)                    Tier 3 (Semantic / TGS)
 ─────────────────────               ──────────────────────────────
-memory_system_02-14_2026.py         @agentmemory/mcp (TGS)
+universal-memory-weaver.py         @agentmemory/mcp (TGS)
 • Flat .txt files                   • Vector store
 • One file per day                  • BM25 + graph
 • Human-readable                    • Cross-session semantic search
@@ -229,7 +229,7 @@ memory_system_02-14_2026.py         @agentmemory/mcp (TGS)
 ```
 
 They are **complementary, not competing**:
-- Universal Memory System = detailed activity log for the current day
+- Universal Memory Weaver = detailed activity log for the current day
 - TGS = semantic retrieval layer for cross-session recall and discovery
 
 ---
@@ -244,7 +244,7 @@ They are **complementary, not competing**:
 3. FACTS.md and decisions.md loaded on demand
 4. TGS (agentmemory-mcp) starts serving semantic search
 5. Work happens
-   └─ memory_system_02-14_2026.py logs commands/tasks
+   └─ universal-memory-weaver.py logs commands/tasks
    └─ TGS memory_save indexes key facts
 6. PreCompact hook fires before context compaction
    └─ writes .anchor/session-state.md checkpoint
@@ -290,8 +290,8 @@ They are **complementary, not competing**:
 |------|---------|
 | `memory/FACTS.md` | Persistent ground truth (identity, arch, tiers) |
 | `memory/decisions.md` | Architecture decision log |
-| `memory/universal-memory-system-guide.md` | Plain English guide to the daily log tool |
-| `memory/universal-memory-system-api.md` | API reference for memory_system_02-14_2026.py |
+| `memory/universal-memory-weaver-guide.md` | Plain English guide to the daily log tool |
+| `memory/universal-memory-weaver-api.md` | API reference for universal-memory-weaver.py |
 | `memory/08-AGENTS-production-readiness.md` | Scout's survey of 40 agent workspaces |
-| `tools/memory_system_02-14_2026.py` | Universal Memory System source |
+| `tools/universal-memory-weaver.py` | Universal Memory Weaver source |
 | `tools/password-generator.py` | Admin auth password generator |

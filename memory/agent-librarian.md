@@ -445,7 +445,7 @@ Permanently delete a secret from the vault.
 | Claude (primary) | T0–T3 | All tiers | All tiers | API key + admin | Active |
 | anchor-memory plugin | T1 | `.anchor/session-state.md` | — | Local (no HTTP) | Active |
 | context-auto-handoff | T1 | `.handoff/handoff.md` | `.handoff/handoff.md` | Local (no HTTP) | Active |
-| Universal Memory System | T1 | Daily `.txt` log files | Daily `.txt` log files | Local (no HTTP) | Active |
+| Universal Memory Weaver | T1 | Daily `.txt` log files | Daily `.txt` log files | Local (no HTTP) | Active |
 | TGS / Librarian | T3 | agentmemory vector store | agentmemory vector store | MCP | Active |
 | Sub-agents | T1–T3 | `/memory/session/log`, `/memory/longterm` | `/memory/longterm/*`, TGS | API key | Active |
 | External apps / bots | T1–T3 | `/memory/session/log`, `/memory/semantic/save` | `/memory/session/today`, `/memory/longterm/*` | API key | Active |
@@ -483,7 +483,7 @@ EPHEMERAL (lost on container teardown if not committed):
 ```bash
 # Minimum required env vars
 export WEAVER_MEMORY_DIR="/path/to/memory/repo/memory"
-export UNIVERSAL_MEMORY_ROOT="/path/to/universal-memory-system"
+export UNIVERSAL_MEMORY_ROOT="/path/to/universal-memory-weaver"
 export MEMORY_API_KEY_HASH="$(echo -n 'your-api-key' | sha256sum | cut -d' ' -f1)"
 export MEMORY_ADMIN_HASH="$(echo -n 'your-admin-passphrase' | sha256sum | cut -d' ' -f1)"
 
@@ -541,5 +541,5 @@ Problem: Server not reachable from external agent
 | `memory/FACTS.md` | Ground truth |
 | `memory/decisions.md` | Architecture decision log |
 | `tools/memory-api-server.py` | The API server source |
-| `tools/memory_system_02-14_2026.py` | Session tier log tool |
+| `tools/universal-memory-weaver.py` | Session tier log tool |
 | `tools/password-generator.py` | Admin auth password generator |
