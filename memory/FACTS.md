@@ -14,7 +14,7 @@
 - **Storage layer**: This git repo (GitHub) — survives container teardown
 - **Semantic layer**: `@agentmemory/mcp` v0.9.37 — hybrid BM25+vector+graph search
 - **Hook layer**: context-auto-handoff plugin + anchor-memory plugin
-- **MCP server**: `gateway-server` (agentmemory-mcp) registered in `/root/.claude/settings.json`
+- **MCP server**: `TGS` — The Gateway Server (agentmemory-mcp) registered in `/root/.claude/settings.json`
 
 ## Agents & Models
 

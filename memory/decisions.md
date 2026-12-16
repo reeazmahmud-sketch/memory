@@ -16,7 +16,7 @@
 
 **Decision**: Install `@agentmemory/mcp` as MCP server in Claude Code settings.
 **Reason**: Git keyword search is insufficient for cross-session memory recall. agentmemory provides hybrid BM25+vector+graph search without requiring a separate database.
-**Config**: `gateway-server` (agentmemory-mcp) registered in `/root/.claude/settings.json`.
+**Config**: `TGS` — The Gateway Server (agentmemory-mcp) registered in `/root/.claude/settings.json`.
 
 ---
 
