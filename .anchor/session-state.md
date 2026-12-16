@@ -1,6 +1,6 @@
 # Session state (auto-saved — last known reality)
 
-_Updated: 2026-12-16 20:09:31_  ·  branch: `claude/sleepy-darwin-rutj75`
+_Updated: 2026-12-16 20:11:27_  ·  branch: `claude/sleepy-darwin-rutj75`
 
 ## Uncommitted changes
 ```
@@ -15,6 +15,7 @@ Diff stat:
 
 ## Recent commits
 ```
+8211015 fix: apply file creation headers to all files per Scout's template
 0c1b90f chore: update session state checkpoint
 3a9a64a chore: update session state checkpoint
 31d5126 chore: update session state checkpoint
@@ -22,7 +23,6 @@ Diff stat:
 88307c2 docs: file 08-AGENTS survey + handoff manifest + session learnings
 2c1df1a chore: update session state checkpoint
 9cb7857 feat: add TGS password generator with admin authorization gate
-41b498b fix: rename gateway server to TGS (The Gateway Server)
 ```
 
 ## Resume
