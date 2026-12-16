@@ -1,0 +1,42 @@
+# DECISIONS — Architecture Decision Log
+
+> Immutable record of why things are built the way they are.
+
+---
+
+## 2026-12-16 — Use git repo as primary durable store
+
+**Decision**: Store all memory in this GitHub repo, not an external DB.
+**Reason**: Git survives container teardown; no extra infra needed; version history is free.
+**Trade-off**: No real-time vector search; mitigated by agentmemory semantic layer on top.
+
+---
+
+## 2026-12-16 — Add agentmemory as semantic retrieval layer
+
+**Decision**: Install `@agentmemory/mcp` as MCP server in Claude Code settings.
+**Reason**: Git keyword search is insufficient for cross-session memory recall. agentmemory provides hybrid BM25+vector+graph search without requiring a separate database.
+**Config**: `agentmemory-mcp` registered in `/root/.claude/settings.json`.
+
+---
+
+## 2026-12-16 — Name the system "The Weaver Engine"
+
+**Decision**: Name the overall agent+memory orchestration system "The Weaver Engine".
+**Reason**: User-designated name. The system weaves together short-term, long-term, semantic, and git-based memory with an agent layer.
+
+---
+
+## 2026-12-16 — Defer Ollama local model integration
+
+**Decision**: Ollama integration planned but not yet wired.
+**Reason**: Requires a gateway server (API proxy) to route between local Ollama and cloud Claude. The gateway is part of The Weaver Engine roadmap.
+**Next step**: Stand up a lightweight gateway (e.g. LiteLLM or custom Express proxy) that routes to both.
+
+---
+
+## 2026-12-16 — Stop hook enforces clean git state
+
+**Decision**: Claude cannot stop until all changes are committed and pushed.
+**Reason**: Container is ephemeral; any uncommitted work is lost on teardown.
+**Implementation**: `/root/.claude/stop-hook-git-check.sh` exits 2 on dirty state.
