@@ -1,0 +1,7 @@
+# Auth config — contains hashed master passphrase, never commit
+tools/.auth_config.json
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
