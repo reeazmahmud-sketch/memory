@@ -1,3 +1,16 @@
+FILE: universal-memory-system-api.md
+DATE: 12-16-2026
+CREATED BY: Claude Sonnet 4.6
+PROJECT: The Weaver Engine
+VERSION: 1.0.0
+================================================================================
+
+Description:
+API reference for memory_system_02-14_2026.py. Documents all public functions,
+configuration variables, private helpers, log file format, and known issues.
+
+================================================================================
+
 # Universal Memory System — API Reference
 
 > Source: `tools/memory_system_02-14_2026.py`  

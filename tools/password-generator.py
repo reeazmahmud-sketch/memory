@@ -1,15 +1,30 @@
 #!/usr/bin/env python3
 """
-Strong Password Generator for Network Security
-Part of The Weaver Engine — TGS Security Layer
+FILE: password-generator.py
+DATE: 12-16-2026
+CREATED BY: Claude Sonnet 4.6
+PROJECT: The Weaver Engine
+VERSION: 1.0.0
+================================================================================
 
-Generate secure passwords for routers and WiFi.
-Protected by admin authorization (master passphrase + optional biometric).
+Description:
+Strong password generator with 3-tier admin authorization gate.
+Generates secure passwords for routers, WiFi, and network devices.
 
-Authorization tiers (in order of precedence):
-  1. Touch ID / macOS biometric (macOS only, requires 'pyobjc' package)
-  2. iOS/iCloud Keychain lookup   (macOS only, requires 'security' CLI)
-  3. Master passphrase            (cross-platform, hashed with SHA-256)
+Features:
+- Touch ID / macOS biometric auth (requires pyobjc)
+- iOS/iCloud Keychain lookup (requires security CLI, macOS only)
+- Master passphrase fallback (cross-platform, SHA-256 hashed)
+
+Dependencies:
+- pyobjc (optional, for Touch ID)
+- macOS security CLI (optional, for Keychain)
+- hashlib, secrets, string (stdlib)
+
+Usage:
+    python3 password-generator.py
+
+================================================================================
 """
 
 import random

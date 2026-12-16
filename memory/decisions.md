@@ -1,3 +1,16 @@
+FILE: decisions.md
+DATE: 12-16-2026
+CREATED BY: Claude Sonnet 4.6
+PROJECT: The Weaver Engine
+VERSION: 1.0.0
+================================================================================
+
+Description:
+Architecture Decision Log for The Weaver Engine. Immutable record of why
+things are built the way they are.
+
+================================================================================
+
 # DECISIONS — Architecture Decision Log
 
 > Immutable record of why things are built the way they are.

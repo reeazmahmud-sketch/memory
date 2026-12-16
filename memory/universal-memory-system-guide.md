@@ -1,3 +1,17 @@
+FILE: universal-memory-system-guide.md
+DATE: 12-16-2026
+CREATED BY: Claude Sonnet 4.6
+PROJECT: The Weaver Engine
+VERSION: 1.0.0
+================================================================================
+
+Description:
+Plain English guide to the Universal Memory System (memory_system_02-14_2026.py).
+Explains what it is, why it exists, how it works, and how it fits into the
+Weaver Engine memory tier stack.
+
+================================================================================
+
 # Universal Memory System — Plain English Guide
 
 **File:** memory_system_02-14_2026.py  

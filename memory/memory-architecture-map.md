@@ -1,3 +1,16 @@
+FILE: memory-architecture-map.md
+DATE: 12-16-2026
+CREATED BY: Claude Sonnet 4.6
+PROJECT: The Weaver Engine
+VERSION: 1.0.0
+================================================================================
+
+Description:
+Full memory architecture map for The Weaver Engine. Covers all five memory
+tiers, four pillars, component map, data flow diagram, and session lifecycle.
+
+================================================================================
+
 # The Weaver Engine — Memory Architecture Map
 
 > Version: 2026-12-16  

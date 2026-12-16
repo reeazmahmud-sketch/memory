@@ -4,6 +4,7 @@
 ## Session Learnings (auto-updated by handoff)
 
 ### Implicit Rules
+- File creation rule: every new file MUST start with the correct header from memory/file-creation-headers-template.md before any content. Regular files use the Regular File Header; Python CLI tools use the Python CLI Script Template. Lowercase filenames, no dates in filenames, version as MAJOR.MINOR.PATCH. Do not hardcode paths, model names, usernames, or port numbers.
 - Dev branch: claude/sleepy-darwin-rutj75 — all commits go here, never main.
 - MCP server canonical name: TGS (The Gateway Server) — never 'agentmemory' or 'gateway-server'.
 - agentmemory-mcp globally installed at /opt/node22/lib/node_modules/@agentmemory/mcp.

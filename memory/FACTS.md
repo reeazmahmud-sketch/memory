@@ -1,3 +1,16 @@
+FILE: facts.md
+DATE: 12-16-2026
+CREATED BY: Claude Sonnet 4.6
+PROJECT: The Weaver Engine
+VERSION: 1.0.0
+================================================================================
+
+Description:
+Persistent ground truth for The Weaver Engine. Long-term facts that remain
+true across sessions. Each entry is immutable until explicitly superseded.
+
+================================================================================
+
 # FACTS — Persistent Ground Truth
 
 > Long-term facts that remain true across sessions. Each entry is immutable until explicitly superseded.
