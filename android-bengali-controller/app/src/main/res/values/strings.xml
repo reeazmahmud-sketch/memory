@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ভয়েস ফোন</string>
+
+    <!-- Splash -->
+    <string name="splash_title">ভয়েস ফোন</string>
+    <string name="splash_tagline">বাংলায় কথা বলুন, ফোন নিয়ন্ত্রণ করুন</string>
+
+    <!-- Main Menu — icon labels (read aloud, not read by user) -->
+    <string name="menu_voice">কথা বলুন</string>
+    <string name="menu_flashlight">টর্চলাইট</string>
+    <string name="menu_contacts">পরিচিতি</string>
+    <string name="menu_gallery">ছবি</string>
+    <string name="menu_notes">নোট</string>
+    <string name="menu_calculator">হিসাব</string>
+    <string name="menu_phone_info">ফোনের তথ্য</string>
+    <string name="menu_controls">সেটিংস</string>
+    <string name="menu_file_manager">ফাইল</string>
+    <string name="menu_browser">ব্রাউজার</string>
+
+    <!-- Voice UI -->
+    <string name="voice_listening">শুনছি…</string>
+    <string name="voice_tap_to_speak">মাইকে চাপুন</string>
+    <string name="voice_processing">বুঝছি…</string>
+    <string name="voice_not_understood">বুঝতে পারিনি, আবার বলুন</string>
+    <string name="voice_say_command">কী করতে চান বলুন</string>
+    <string name="voice_unavailable">ভয়েস সেবা পাওয়া যাচ্ছে না</string>
+    <string name="voice_install_tts">গুগল TTS ইনস্টল করুন</string>
+
+    <!-- TTS spoken phrases -->
+    <string name="tts_welcome">স্বাগতম। মাইকের বোতাম চাপুন এবং বাংলায় বলুন কী করতে চান।</string>
+    <string name="tts_home">হোম মেনু। মাইকে চাপুন এবং বলুন কী করতে চান।</string>
+    <string name="tts_listening">বলুন</string>
+    <string name="tts_flashlight_on">টর্চ চালু হয়েছে</string>
+    <string name="tts_flashlight_off">টর্চ বন্ধ হয়েছে</string>
+    <string name="tts_say_name">কার নাম বলুন?</string>
+    <string name="tts_say_number">নম্বর বলুন</string>
+    <string name="tts_contact_saved">পরিচিতি সংরক্ষণ হয়েছে</string>
+    <string name="tts_calling">ফোন করা হচ্ছে</string>
+    <string name="tts_contact_not_found">এই নামের পরিচিতি পাওয়া যায়নি</string>
+    <string name="tts_open_camera">ক্যামেরা খুলছে</string>
+    <string name="tts_open_gallery">গ্যালারি খুলছে</string>
+    <string name="tts_open_browser">ব্রাউজার খুলছে</string>
+    <string name="tts_say_message">বার্তা বলুন</string>
+    <string name="tts_message_sent">বার্তা পাঠানো হয়েছে</string>
+    <string name="tts_battery">ব্যাটারি</string>
+    <string name="tts_percent">শতাংশ</string>
+    <string name="tts_wifi_on">ওয়াইফাই চালু হচ্ছে</string>
+    <string name="tts_wifi_off">ওয়াইফাই বন্ধ হচ্ছে</string>
+    <string name="tts_bt_on">ব্লুটুথ চালু হয়েছে</string>
+    <string name="tts_bt_off">ব্লুটুথ বন্ধ হয়েছে</string>
+    <string name="tts_note_saved">নোট সংরক্ষণ হয়েছে</string>
+    <string name="tts_say_note">নোটের বিষয়বস্তু বলুন</string>
+    <string name="tts_commands_help">আপনি বলতে পারেন: টর্চ চালু, টর্চ বন্ধ, ফোন করো, মেসেজ পাঠাও, ছবি তুলো, ব্যাটারি কত, ওয়াইফাই চালু, ওয়াইফাই বন্ধ</string>
+    <string name="tts_confirm_call">কি ফোন করবো?</string>
+    <string name="tts_confirm_sms">কি বার্তা পাঠাবো?</string>
+    <string name="tts_say_yes_no">হ্যাঁ বা না বলুন</string>
+    <string name="tts_cancelled">বাতিল করা হয়েছে</string>
+    <string name="tts_name_saved_as">পরিচিতি সংরক্ষণ হয়েছে নাম</string>
+    <string name="tts_open_contacts">পরিচিতি তালিকা খুলছে</string>
+    <string name="tts_sos_on">জরুরি সংকেত চালু হয়েছে</string>
+    <string name="tts_sos_off">জরুরি সংকেত বন্ধ হয়েছে</string>
+
+    <!-- Common UI -->
+    <string name="btn_save">সংরক্ষণ</string>
+    <string name="btn_cancel">বাতিল</string>
+    <string name="btn_delete">মুছুন</string>
+    <string name="btn_edit">সম্পাদনা</string>
+    <string name="btn_add">যোগ করুন</string>
+    <string name="btn_back">পেছনে</string>
+    <string name="btn_call">ফোন</string>
+    <string name="btn_sms">মেসেজ</string>
+    <string name="label_on">চালু</string>
+    <string name="label_off">বন্ধ</string>
+    <string name="yes">হ্যাঁ</string>
+    <string name="no">না</string>
+    <string name="permission_required">অনুমতি দরকার</string>
+    <string name="grant_permission">অনুমতি দিন</string>
+    <string name="no_data">কোনো তথ্য নেই</string>
+
+    <!-- Flashlight -->
+    <string name="flashlight_title">টর্চলাইট</string>
+    <string name="flashlight_on">টর্চ চালু</string>
+    <string name="flashlight_off">টর্চ বন্ধ</string>
+    <string name="flashlight_sos">জরুরি সংকেত</string>
+    <string name="flashlight_no_flash">ফ্ল্যাশ নেই</string>
+
+    <!-- Contacts -->
+    <string name="contacts_title">পরিচিতি</string>
+    <string name="contact_add">নতুন পরিচিতি</string>
+    <string name="contact_name">নাম</string>
+    <string name="contact_phone">ফোন নম্বর</string>
+    <string name="contact_email">ইমেল</string>
+    <string name="contact_saved">পরিচিতি সংরক্ষণ হয়েছে</string>
+    <string name="contact_empty">কোনো পরিচিতি নেই</string>
+    <string name="hint_name">নাম লিখুন</string>
+    <string name="hint_phone">ফোন নম্বর</string>
+
+    <!-- Gallery -->
+    <string name="gallery_title">ছবি ও গ্যালারি</string>
+    <string name="gallery_take_photo">ছবি তুলুন</string>
+    <string name="gallery_pick">গ্যালারি</string>
+    <string name="gallery_empty">কোনো ছবি নেই</string>
+
+    <!-- Notes -->
+    <string name="notes_title">নোট</string>
+    <string name="note_add">নতুন নোট</string>
+    <string name="hint_note_title">শিরোনাম</string>
+    <string name="hint_note_content">এখানে লিখুন…</string>
+    <string name="note_saved">নোট সংরক্ষণ হয়েছে</string>
+    <string name="note_empty">কোনো নোট নেই</string>
+
+    <!-- Calculator -->
+    <string name="calculator_title">ক্যালকুলেটর</string>
+
+    <!-- Phone Info -->
+    <string name="phone_info_title">ফোনের তথ্য</string>
+    <string name="info_battery">ব্যাটারি</string>
+    <string name="info_storage">স্টোরেজ</string>
+    <string name="info_ram">র‍্যাম</string>
+    <string name="info_model">মডেল</string>
+    <string name="info_android">অ্যান্ড্রয়েড</string>
+    <string name="info_network">নেটওয়ার্ক</string>
+    <string name="info_available">উপলব্ধ</string>
+    <string name="info_used">ব্যবহৃত</string>
+    <string name="info_free">খালি</string>
+    <string name="info_charging">চার্জ হচ্ছে</string>
+    <string name="info_connected">সংযুক্ত</string>
+    <string name="info_not_connected">সংযুক্ত নয়</string>
+
+    <!-- Controls -->
+    <string name="controls_title">নিয়ন্ত্রণ</string>
+    <string name="ctrl_wifi">ওয়াইফাই</string>
+    <string name="ctrl_bluetooth">ব্লুটুথ</string>
+    <string name="ctrl_brightness">উজ্জ্বলতা</string>
+    <string name="ctrl_volume">ভলিউম</string>
+    <string name="ctrl_note">কিছু সেটিংস পরিবর্তে সিস্টেম সেটিংস খুলবে</string>
+
+    <!-- File Manager -->
+    <string name="file_manager_title">ফাইল ম্যানেজার</string>
+    <string name="file_empty">ফোল্ডার খালি</string>
+    <string name="file_cant_open">ফাইলটি খোলা যাচ্ছে না</string>
+
+    <!-- Units -->
+    <string name="unit_mb">MB</string>
+    <string name="unit_gb">GB</string>
+
+    <!-- Aliases used in layouts -->
+    <string name="flashlight_toggle">টর্চ চালু/বন্ধ</string>
+    <string name="contacts_add">নতুন পরিচিতি যোগ করুন</string>
+    <string name="contacts_search_hint">নাম বা নম্বর খুঁজুন</string>
+    <string name="contacts_call">ফোন করুন</string>
+    <string name="contacts_sms">মেসেজ পাঠান</string>
+    <string name="notes_add">নতুন নোট যোগ করুন</string>
+    <string name="controls_wifi">ওয়াইফাই</string>
+    <string name="controls_bluetooth">ব্লুটুথ</string>
+    <string name="controls_brightness">উজ্জ্বলতা</string>
+    <string name="controls_volume">ভলিউম</string>
+    <string name="back">পেছনে</string>
+</resources>
