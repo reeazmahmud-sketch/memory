@@ -29,21 +29,42 @@ Dependencies:
 - logger_02-14_2026 (via mod-universal-logging)
 
 Usage:
-from src.memory_system_02-14_2026 import initialize_session, log_task_completed
-context = initialize_session("Project initialization")
+import importlib
+memory = importlib.import_module("memory_system_02-14_2026")
+context = memory.initialize_session("Project initialization")
 
 ===============================================================================
 """
 
+import importlib
 import os
 import sys
 from datetime import datetime
 from pathlib import Path
-from typing import Optional, List, Dict
+from typing import List, Dict
 
 # Import UniversalLogger
-sys.path.append(str(Path(__file__).parent.parent.parent / 'UniversalReusableModules' / 'mod-universal-logging-02-14-2026' / 'src'))
-from logger_02-14_2026 import get_logger
+# The module filename contains hyphens, which a regular "from ... import ..."
+# statement cannot express. importlib accepts arbitrary module names instead.
+_LOGGING_MODULE_DIR = (
+    Path(__file__).parent.parent.parent
+    / "UniversalReusableModules"
+    / "mod-universal-logging-02-14-2026"
+    / "src"
+)
+sys.path.append(str(_LOGGING_MODULE_DIR))
+
+try:
+    _logger_module = importlib.import_module("logger_02-14_2026")
+    get_logger = _logger_module.get_logger
+except (ImportError, AttributeError):
+    # Fallback when the external logging module is not installed.
+    import logging
+
+    logging.basicConfig(level=logging.INFO)
+
+    def get_logger(name: str):
+        return logging.getLogger(name)
 
 # Configuration
 MEMORY_DIR = os.environ.get("UNIVERSAL_MEMORY_ROOT") or str(Path.home() / "sandbox" / "UNIVERSAL_MEMORY_SYSTEM")
