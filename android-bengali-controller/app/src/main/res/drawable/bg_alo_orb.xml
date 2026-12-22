@@ -1,14 +1,25 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Layered sphere effect: base color + highlight spot for 3D look -->
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Iridescent sweep gradient: blue → purple → pink (iOS Siri bubble) -->
     <item>
         <shape android:shape="oval">
-            <solid android:color="#7C4DFF"/>
+            <gradient
+                android:type="sweep"
+                android:startColor="#8EB4FF"
+                android:centerColor="#C49EFF"
+                android:endColor="#FFB0D4"/>
         </shape>
     </item>
-    <item android:top="8dp" android:left="8dp" android:right="70dp" android:bottom="70dp">
+    <!-- Glass highlight — bright spot top-left for glass depth -->
+    <item android:top="12dp" android:left="12dp" android:right="80dp" android:bottom="80dp">
         <shape android:shape="oval">
-            <solid android:color="#50FFFFFF"/>
+            <solid android:color="#AAFFFFFF"/>
+        </shape>
+    </item>
+    <!-- Inner translucent layer for glass depth -->
+    <item android:top="30dp" android:left="30dp" android:right="30dp" android:bottom="30dp">
+        <shape android:shape="oval">
+            <solid android:color="#18FFFFFF"/>
         </shape>
     </item>
 </layer-list>

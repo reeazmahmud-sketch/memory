@@ -42,14 +42,14 @@
     <color name="surface_elevated">#F5F5F5</color>
     <color name="error">#B71C1C</color>
 
-    <!-- ALO glass palette -->
-    <color name="alo_bg_start">#0A0820</color>
-    <color name="alo_bg_end">#120A30</color>
-    <color name="alo_purple">#7C4DFF</color>
-    <color name="alo_glow">#66673AB7</color>
-    <color name="glass_bg">#26FFFFFF</color>
-    <color name="glass_stroke">#40FFFFFF</color>
-    <color name="text_on_dark">#FFFFFFFF</color>
-    <color name="text_on_dark_dim">#B3FFFFFF</color>
-    <color name="text_on_dark_faint">#80FFFFFF</color>
+    <!-- ALO iOS glass palette -->
+    <color name="alo_bg_start">#EAE8FF</color>
+    <color name="alo_bg_end">#FFF0F7</color>
+    <color name="alo_purple">#8B7FFF</color>
+    <color name="alo_glow">#50C4B8FF</color>
+    <color name="glass_bg">#F0F0FAF0</color>
+    <color name="glass_stroke">#D1D1D6</color>
+    <color name="text_on_dark">#1C1C1E</color>
+    <color name="text_on_dark_dim">#636366</color>
+    <color name="text_on_dark_faint">#8E8E93</color>
 </resources>

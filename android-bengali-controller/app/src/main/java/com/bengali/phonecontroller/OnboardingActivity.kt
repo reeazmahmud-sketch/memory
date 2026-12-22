@@ -108,11 +108,10 @@ class OnboardingActivity : AppCompatActivity() {
     }
 
     private fun finishOnboarding() {
-        tts.speak("চলুন শুরু করি!") {
-            markOnboardingDone()
-            startActivity(Intent(this, MainActivity::class.java))
-            finish()
-        }
+        markOnboardingDone()
+        tts.speak("চলুন শুরু করি!")   // fire-and-forget; don't block navigation on TTS
+        startActivity(Intent(this, MainActivity::class.java))
+        finish()
     }
 
     // ── Dot indicators ──────────────────────────────────────────────────

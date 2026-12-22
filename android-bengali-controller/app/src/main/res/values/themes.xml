@@ -25,8 +25,8 @@
         <item name="colorPrimary">@color/primary</item>
     </style>
 
-    <!-- ALO dark glass theme -->
-    <style name="Theme.AloApp" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+    <!-- ALO iOS frosted glass theme -->
+    <style name="Theme.AloApp" parent="Theme.MaterialComponents.Light.NoActionBar">
         <item name="colorPrimary">@color/alo_purple</item>
         <item name="colorPrimaryVariant">@color/alo_bg_start</item>
         <item name="colorOnPrimary">@color/text_on_dark</item>
@@ -34,13 +34,13 @@
         <item name="android:windowBackground">@drawable/bg_window_dark</item>
         <item name="android:statusBarColor">@color/alo_bg_start</item>
         <item name="android:windowTranslucentStatus">false</item>
-        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightStatusBar">true</item>
     </style>
 
-    <style name="Theme.AloApp.Splash" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+    <style name="Theme.AloApp.Splash" parent="Theme.MaterialComponents.Light.NoActionBar">
         <item name="android:windowBackground">@drawable/bg_window_dark</item>
         <item name="android:statusBarColor">@color/alo_bg_start</item>
-        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightStatusBar">true</item>
     </style>
 
         <!-- Voice mic button -->

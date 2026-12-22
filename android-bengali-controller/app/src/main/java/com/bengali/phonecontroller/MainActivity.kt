@@ -26,7 +26,7 @@ class MainActivity : AppCompatActivity() {
     private enum class AloState { IDLE, WAKE_LISTEN, ACTIVE_LISTEN, PROCESSING, SPEAKING }
 
     private lateinit var tts: TTSManager
-    private lateinit var recognizer: SpeechRecognizer
+    private var recognizer: SpeechRecognizer? = null
     private lateinit var orbView: View
     private lateinit var orbGlow: View
     private lateinit var tvStatus: TextView
@@ -104,8 +104,16 @@ class MainActivity : AppCompatActivity() {
     // ── Speech recognizer ─────────────────────────────────────────────────
 
     private fun setupSpeechRecognizer() {
+        if (!SpeechRecognizer.isRecognitionAvailable(this)) {
+            tvStatus.text = "মাইক্রোফোন পাওয়া যায়নি। বোতাম চাপুন।"
+            return
+        }
         recognizer = SpeechRecognizer.createSpeechRecognizer(this)
-        recognizer.setRecognitionListener(object : RecognitionListener {
+        if (recognizer == null) {
+            tvStatus.text = "মাইক্রোফোন পাওয়া যায়নি। বোতাম চাপুন।"
+            return
+        }
+        recognizer!!.setRecognitionListener(object : RecognitionListener {
             override fun onResults(results: Bundle?) {
                 val text = results
                     ?.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION)
@@ -133,10 +141,11 @@ class MainActivity : AppCompatActivity() {
             putExtra(RecognizerIntent.EXTRA_LANGUAGE_PREFERENCE, language)
             putExtra(RecognizerIntent.EXTRA_ONLY_RETURN_LANGUAGE_PREFERENCE, false)
         }
-        try { recognizer.startListening(intent) } catch (_: Exception) { restart() }
+        try { recognizer?.startListening(intent) } catch (_: Exception) { restart() }
     }
 
     private fun startWakeListen() {
+        if (recognizer == null) { setState(AloState.IDLE); return }
         setState(AloState.WAKE_LISTEN)
         listenFor("bn-IN")
     }
@@ -179,7 +188,7 @@ class MainActivity : AppCompatActivity() {
 
     private fun onOrbTapped() {
         if (state == AloState.WAKE_LISTEN || state == AloState.IDLE) {
-            recognizer.stopListening()
+            recognizer?.stopListening()
             activateAlo()
         }
     }
@@ -443,7 +452,7 @@ class MainActivity : AppCompatActivity() {
 
     override fun onPause() {
         super.onPause()
-        try { recognizer.stopListening() } catch (_: Exception) {}
+        try { recognizer?.stopListening() } catch (_: Exception) {}
     }
 
     override fun onResume() {
@@ -454,7 +463,7 @@ class MainActivity : AppCompatActivity() {
     override fun onDestroy() {
         super.onDestroy()
         pulseAnim?.cancel()
-        recognizer.destroy()
+        recognizer?.destroy()
         tts.destroy()
         handler.removeCallbacksAndMessages(null)
     }

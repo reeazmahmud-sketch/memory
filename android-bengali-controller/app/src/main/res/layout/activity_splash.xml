@@ -32,7 +32,7 @@
             android:layout_height="wrap_content"
             android:text="আলো"
             android:textSize="52sp"
-            android:textColor="#FFFFFFFF"
+            android:textColor="#1C1C1E"
             android:textStyle="bold"
             android:layout_marginTop="20dp"/>
 
@@ -41,7 +41,7 @@
             android:layout_height="wrap_content"
             android:text="বাংলায় কথা বলুন, ফোন নিয়ন্ত্রণ করুন"
             android:textSize="14sp"
-            android:textColor="#80FFFFFF"
+            android:textColor="#8E8E93"
             android:layout_marginTop="8dp"
             android:gravity="center"/>
 
