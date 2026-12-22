@@ -70,7 +70,7 @@ The Weaver Engine is the memory and agent orchestration system that keeps contex
 │  Key files:                                                                 │
 │    memory/FACTS.md              — persistent ground truth                   │
 │    memory/decisions.md          — architecture decision log                 │
-│    memory/08-AGENTS-production-readiness.md — agent workspace survey        │
+│    memory/AGENTS-production-readiness.md — agent workspace survey        │
 │    memory/universal-memory-weaver-guide.md  — plain English guide           │
 │    memory/universal-memory-weaver-api.md    — API reference                 │
 │    memory/memory-architecture-map.md        — this file                     │
@@ -292,6 +292,6 @@ They are **complementary, not competing**:
 | `memory/decisions.md` | Architecture decision log |
 | `memory/universal-memory-weaver-guide.md` | Plain English guide to the daily log tool |
 | `memory/universal-memory-weaver-api.md` | API reference for universal-memory-weaver.py |
-| `memory/08-AGENTS-production-readiness.md` | Scout's survey of 40 agent workspaces |
+| `memory/AGENTS-production-readiness.md` | Scout's survey of 40 agent workspaces |
 | `tools/universal-memory-weaver.py` | Universal Memory Weaver source |
 | `tools/password-generator.py` | Admin auth password generator |

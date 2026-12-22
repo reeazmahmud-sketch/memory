@@ -1,11 +1,11 @@
-FILE: 08-AGENTS-PRODUCTION-READINESS.md
+FILE: AGENTS-PRODUCTION-READINESS.md
 DATE: 12-04-2026
 CREATED BY: Scout
 PROJECT: The Weaver Engine v4.0.1 — 08-AGENTS
 VERSION: 1.0.0
 STATUS: DRAFT — survey only, read-only, VM draft
 
-# 08-AGENTS — What it takes to bring every agent to production level
+# AGENTS — What it takes to bring every agent to production level
 
 Survey of `/Users/reeazmahmud/THE-WEAVER-ENGINE-WORKSPACE/THE-WEAVER-ENGINE-V4.0.1-LATEST/UNIVERSAL-MODULES-WEAVER/08-AGENTS`, done 12-04-2026. Read-only: nothing was built, modified, moved, or created on the Mac. For each agent folder I listed the top level and read its main documents (README, blueprint, spec, status, plan). I went one or two levels deeper only where a folder's purpose was unclear. I did not read every file in every agent. File counts and sizes below are from a live count on 12-04-2026.
 
@@ -24,7 +24,7 @@ If an agent needs a deeper dive before its gaps can be named, I say so for that 
 
 ## 2. Inventory — every entry found
 
-08-AGENTS holds **40 workspace directories**, **1 symlink** (`agents` → `/Users/reeazmahmud/.agents/agents`), **2 files** (`LORD-UNIVERSAL-CENTRAL-COORDINATOR`, `THE-LIBRARIAN alias` — both Finder alias/pointer files, no readable text), and a `.DS_Store`. Total across the 40 workspaces: roughly **271,000 files**. Most of that bulk is vendored code, dependencies, archives, and backups — not agent code. File counts below are the live counts; size is disk use.
+AGENTS holds **40 workspace directories**, **1 symlink** (`agents` → `/Users/reeazmahmud/.agents/agents`), **2 files** (`LORD-UNIVERSAL-CENTRAL-COORDINATOR`, `THE-LIBRARIAN alias` — both Finder alias/pointer files, no readable text), and a `.DS_Store`. Total across the 40 workspaces: roughly **271,000 files**. Most of that bulk is vendored code, dependencies, archives, and backups — not agent code. File counts below are the live counts; size is disk use.
 
 | # | Agent folder | What it is (one line) | State | Files | Size |
 |---|---|---|---|---|---|

@@ -153,7 +153,7 @@ inside those tiers.
 |---|-------------|---------------|-------|--------|
 | 6 | **Ground truth facts** | Identity, architecture, install dates, canonical names | FACTS.md | ACTIVE |
 | 7 | **Architecture decisions** | Why each technical choice was made (ADL) | decisions.md | ACTIVE |
-| 8 | **Agent workspace survey** | Per-agent: state, files, production gaps | 08-AGENTS-production-readiness.md | ACTIVE |
+| 8 | **Agent workspace survey** | Per-agent: state, files, production gaps | AGENTS-production-readiness.md | ACTIVE |
 | 9 | **Agent state memory** | Current state of each agent (phase, gates open, blockers) | NOT STORED | MISSING |
 | 10 | **Agent lifecycle memory** | Created date, last run, last success/failure, version | NOT STORED | MISSING |
 | 11 | **Project memory** | High-level goals, vision, milestones per project | NOT STORED | MISSING |

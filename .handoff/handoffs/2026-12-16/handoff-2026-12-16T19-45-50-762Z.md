@@ -34,7 +34,7 @@ headline: Set up The Weaver Engine memory/agent orchestration layer in reeazmahm
 * tools/password-generator.py: created — strong password generator with 3-tier admin auth gate (Touch ID → Keychain → SHA-256)
 * .gitignore: created — excludes tools/.auth_config.json and Python bytecode
 * .anchor/session-state.md: auto-updated by anchor-memory plugin each session
-* memory/08-AGENTS-production-readiness.md: created — Scout's 12-04-2026 survey of 40 agent workspaces in THE-WEAVER-ENGINE-V4.0.1-LATEST
+* memory/AGENTS-production-readiness.md: created — Scout's 12-04-2026 survey of 40 agent workspaces in THE-WEAVER-ENGINE-V4.0.1-LATEST
 
 ## 🚫 Failed Approaches (DO NOT RETRY)
 * Approach: Named MCP server 'agentmemory' → Result: User rejected — Lesson: Always use user-specified names; do not default to package names.
@@ -59,7 +59,7 @@ headline: Set up The Weaver Engine memory/agent orchestration layer in reeazmahm
 - Decision: memory/FACTS.md as persistent ground truth, memory/decisions.md as ADL — Reason: Broken startup hook references; now fixed by creating both files.
 - Decision: 3-tier admin auth in password generator — Reason: User specified fingerprint/MacBook/iOS/iCloud auth. Implemented Touch ID (pyobjc) → iCloud Keychain (security CLI) → SHA-256 master passphrase in gitignored .auth_config.json.
 - Decision: Deferred Ollama integration and AI Agent Lord — Reason: Marked as roadmap; not yet authorized.
-- Decision: 08-AGENTS survey filed to memory/08-AGENTS-production-readiness.md — Reason: Scout's 12-04-2026 survey of 40 agent workspaces; 0 production-ready; critical context for Weaver Engine planning.
+- Decision: 08-AGENTS survey filed to memory/AGENTS-production-readiness.md — Reason: Scout's 12-04-2026 survey of 40 agent workspaces; 0 production-ready; critical context for Weaver Engine planning.
 
 ## 🙋 User Contribution (human-authored)
 User named the system 'The Weaver Engine'. User rejected two MCP server names ('agentmemory', 'gateway-server') and specified 'TGS'. User specified the 3-tier admin auth requirement (fingerprint, MacBook password, iOS password, iCloud password). User sent Scout's 08-AGENTS production-readiness survey (12-04-2026) as reference context mid-session.
@@ -74,7 +74,7 @@ User named the system 'The Weaver Engine'. User rejected two MCP server names ('
   - Reason: User specified fingerprint/MacBook/iOS/iCloud auth gate before generating passwords
 
 ## Summary
-Installed @agentmemory/mcp v0.9.37 globally; registered as TGS (The Gateway Server) in /root/.claude/settings.json. Created memory/FACTS.md (ground truth), memory/decisions.md (ADL), tools/password-generator.py (3-tier auth: Touch ID → Keychain → SHA-256 passphrase), .gitignore. Filed 08-AGENTS-production-readiness.md survey from Scout (12-04-2026): 40 workspaces surveyed, 0 production-ready, 2 working (TITANS daemon, ZEUS browser cmd center). All changes committed + pushed to claude/sleepy-darwin-rutj75.
+Installed @agentmemory/mcp v0.9.37 globally; registered as TGS (The Gateway Server) in /root/.claude/settings.json. Created memory/FACTS.md (ground truth), memory/decisions.md (ADL), tools/password-generator.py (3-tier auth: Touch ID → Keychain → SHA-256 passphrase), .gitignore. Filed AGENTS-production-readiness.md survey from Scout (12-04-2026): 40 workspaces surveyed, 0 production-ready, 2 working (TITANS daemon, ZEUS browser cmd center). All changes committed + pushed to claude/sleepy-darwin-rutj75.
 
 ---
 *A short hint surfaces on session start; full context loads only if your next prompt matches a keyword above, or via manual `/handoff-resume`. The same record is available as a sibling `.json` file for external tools.*

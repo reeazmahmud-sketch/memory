@@ -21,6 +21,6 @@
 - Decision: memory/FACTS.md as persistent ground truth, memory/decisions.md as ADL — Reason: Broken startup hook references; now fixed by creating both files.
 - Decision: 3-tier admin auth in password generator — Reason: User specified fingerprint/MacBook/iOS/iCloud auth. Implemented Touch ID (pyobjc) → iCloud Keychain (security CLI) → SHA-256 master passphrase in gitignored .auth_config.json.
 - Decision: Deferred Ollama integration and AI Agent Lord — Reason: Marked as roadmap; not yet authorized.
-- Decision: 08-AGENTS survey filed to memory/08-AGENTS-production-readiness.md — Reason: Scout's 12-04-2026 survey of 40 agent workspaces; 0 production-ready; critical context for Weaver Engine planning.
+- Decision: 08-AGENTS survey filed to memory/AGENTS-production-readiness.md — Reason: Scout's 12-04-2026 survey of 40 agent workspaces; 0 production-ready; critical context for Weaver Engine planning.
 
 <!-- handoff:learnings:end -->

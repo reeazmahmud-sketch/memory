@@ -272,7 +272,7 @@ Response 200:
 | `memory-architecture-map.md` | Full tier diagram and component map |
 | `weaver-engine-memory-flow.md` | End-to-end flow: intake → save → retrieve |
 | `agent-librarian.md` | This document |
-| `08-AGENTS-production-readiness.md` | Agent workspace survey (Scout, 12-04-2026) |
+| `AGENTS-production-readiness.md` | Agent workspace survey (Scout, 12-04-2026) |
 
 ---
 
