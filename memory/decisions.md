@@ -75,3 +75,13 @@ things are built the way they are.
 **Correct way:** The app is named ALO (আলো, Bengali for "light") — that is the product identity and the wake word must match. Default wake word = "alo". The app says "ALO is ready."
 
 **Why it matters:** The wake word is the user's first interaction with the app every single time. Getting it wrong breaks the entire brand identity — especially for a Bengali-language product. Never default to internal system names (Zeus, LORD, TITANS) for user-facing features.
+
+## 2026-12-22 — Android TTS callback used for navigation (OnboardingActivity crash)
+- **What went wrong:** `finishOnboarding()` put the `startActivity()` call inside a TTS completion callback. If the Bengali TTS engine isn't installed (common on budget Android phones like RealMe C11), the callback never fires. The user is permanently stuck on the last onboarding screen with no visible error.
+- **Correct way:** Navigation must NEVER depend on TTS callbacks. Fire TTS as "speak and forget" then navigate immediately. TTS is an enhancement, not a gate.
+- **Why it matters:** This was the actual crash-on-launch root cause. Any UI flow that uses a TTS/media callback to advance state will silently break on devices without that engine.
+
+## 2026-12-22 — lateinit SpeechRecognizer crashes on devices without Google Speech
+- **What went wrong:** `private lateinit var recognizer: SpeechRecognizer` — if `setupSpeechRecognizer()` is bypassed (e.g. `isRecognitionAvailable` is false), any later call to `recognizer.xxx()` throws `UninitializedPropertyAccessException`.
+- **Correct way:** Use `private var recognizer: SpeechRecognizer? = null` and guard all call sites with `?.`. Always call `SpeechRecognizer.isRecognitionAvailable(context)` before creating the recognizer.
+- **Why it matters:** Budget Android devices (RealMe, Tecno, Itel) may not have Google Speech configured. The app must degrade gracefully to tap-only mode instead of crashing.
