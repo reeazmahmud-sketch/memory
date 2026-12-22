@@ -18,10 +18,8 @@ class PhoneInfoActivity : BaseVoiceActivity() {
     private lateinit var tvBattery: TextView
     private lateinit var tvStorage: TextView
     private lateinit var tvRam: TextView
-    private lateinit var tvModel: TextView
-    private lateinit var tvAndroid: TextView
+    private lateinit var tvDevice: TextView
     private lateinit var tvNetwork: TextView
-    private lateinit var btnRefresh: Button
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -32,13 +30,10 @@ class PhoneInfoActivity : BaseVoiceActivity() {
         tvBattery = findViewById(R.id.tvBattery)
         tvStorage = findViewById(R.id.tvStorage)
         tvRam = findViewById(R.id.tvRam)
-        tvModel = findViewById(R.id.tvModel)
-        tvAndroid = findViewById(R.id.tvAndroid)
+        tvDevice = findViewById(R.id.tvDevice)
         tvNetwork = findViewById(R.id.tvNetwork)
-        btnRefresh = findViewById(R.id.btnRefresh)
 
         setupMicButton(micBtn, statusText)
-        btnRefresh.setOnClickListener { loadInfo() }
 
         loadInfo()
         tts.speak("${getString(R.string.phone_info_title)}। তথ্য পড়তে মাইকে চাপুন।")
@@ -66,9 +61,8 @@ class PhoneInfoActivity : BaseVoiceActivity() {
         val freeRam = memInfo.availMem / (1024 * 1024)
         tvRam.text = "${getString(R.string.info_ram)}: ${freeRam}MB ${getString(R.string.info_free)} / ${totalRam}MB"
 
-        // Model
-        tvModel.text = "${getString(R.string.info_model)}: ${Build.MANUFACTURER} ${Build.MODEL}"
-        tvAndroid.text = "${getString(R.string.info_android)}: ${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT})"
+        // Device + Android
+        tvDevice.text = "${getString(R.string.info_model)}: ${Build.MANUFACTURER} ${Build.MODEL} · Android ${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT})"
 
         // Network
         val cm = getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager

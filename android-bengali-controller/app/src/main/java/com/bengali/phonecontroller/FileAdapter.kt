@@ -4,7 +4,6 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageButton
-import android.widget.ImageView
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 
@@ -15,9 +14,9 @@ class FileAdapter(
 ) : RecyclerView.Adapter<FileAdapter.ViewHolder>() {
 
     class ViewHolder(view: View) : RecyclerView.ViewHolder(view) {
-        val icon: ImageView = view.findViewById(R.id.ivFileIcon)
+        val icon: TextView = view.findViewById(R.id.tvFileIcon)
         val tvName: TextView = view.findViewById(R.id.tvFileName)
-        val tvInfo: TextView = view.findViewById(R.id.tvFileInfo)
+        val tvInfo: TextView = view.findViewById(R.id.tvFileSize)
         val btnSpeak: ImageButton = view.findViewById(R.id.btnSpeak)
     }
 
@@ -30,9 +29,7 @@ class FileAdapter(
         val item = items[position]
         holder.tvName.text = item.name
         holder.tvInfo.text = if (item.isDir) "ফোল্ডার" else formatSize(item.size)
-        holder.icon.setImageResource(
-            if (item.isDir) R.drawable.ic_folder else R.drawable.ic_file
-        )
+        holder.icon.text = if (item.isDir) "📁" else "📄"
         holder.itemView.setOnClickListener { onClick(item) }
         holder.btnSpeak.setOnClickListener { onSpeak(item) }
     }

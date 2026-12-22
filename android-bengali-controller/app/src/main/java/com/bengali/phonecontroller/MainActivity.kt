@@ -265,12 +265,12 @@ class MainActivity : AppCompatActivity() {
             }
             is VoiceCommand.FlashlightSOS -> launch(FlashlightActivity::class.java, "জরুরি সংকেত চালু করছি")
             is VoiceCommand.OpenContacts -> launch(ContactsActivity::class.java, "পরিচিতি খুলছি")
-            is VoiceCommand.OpenGallery, is VoiceCommand.OpenCamera -> launch(GalleryActivity::class.java, "ছবি খুলছি")
+            is VoiceCommand.OpenGallery, is VoiceCommand.TakePhoto -> launch(GalleryActivity::class.java, "ছবি খুলছি")
             is VoiceCommand.OpenCalculator -> launch(CalculatorActivity::class.java, "ক্যালকুলেটর খুলছি")
-            is VoiceCommand.OpenPhoneInfo -> launch(PhoneInfoActivity::class.java, "ফোন তথ্য দেখাচ্ছি")
-            is VoiceCommand.OpenControls, is VoiceCommand.OpenSettings -> launch(ControlsActivity::class.java, "সেটিংস খুলছি")
+            is VoiceCommand.PhoneInfo -> launch(PhoneInfoActivity::class.java, "ফোন তথ্য দেখাচ্ছি")
+            is VoiceCommand.OpenSettings -> launch(ControlsActivity::class.java, "সেটিংস খুলছি")
             is VoiceCommand.OpenNotes -> launch(NotesActivity::class.java, "নোট খুলছি")
-            is VoiceCommand.OpenFiles -> launch(FileManagerActivity::class.java, "ফাইল খুলছি")
+            is VoiceCommand.OpenFileManager -> launch(FileManagerActivity::class.java, "ফাইল খুলছি")
             is VoiceCommand.OpenBrowser -> {
                 say("ব্রাউজার খুলছি") {
                     try {
@@ -319,8 +319,8 @@ class MainActivity : AppCompatActivity() {
                     handler.postDelayed({ startWakeListen() }, 400)
                 }
             }
-            is VoiceCommand.CheckBattery -> {
-                val pct = BatteryHelper.getBatteryPercent(this)
+            is VoiceCommand.BatteryStatus -> {
+                val pct = BatteryHelper.getLevel(this)
                 say("ব্যাটারি $pct শতাংশ")
                 missCount = 0
             }

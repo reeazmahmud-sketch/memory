@@ -22,9 +22,8 @@ class GalleryActivity : BaseVoiceActivity() {
     private lateinit var micBtn: ImageButton
     private lateinit var statusText: TextView
     private lateinit var recyclerView: RecyclerView
-    private lateinit var tvEmpty: TextView
-    private lateinit var btnCamera: Button
-    private lateinit var btnGallery: Button
+    private lateinit var btnCamera: ImageButton
+    private lateinit var btnGallery: ImageButton
 
     companion object {
         private const val REQ_CAMERA = 301
@@ -41,10 +40,9 @@ class GalleryActivity : BaseVoiceActivity() {
 
         micBtn = findViewById(R.id.btnMic)
         statusText = findViewById(R.id.tvStatus)
-        recyclerView = findViewById(R.id.recyclerGallery)
-        tvEmpty = findViewById(R.id.tvEmpty)
+        recyclerView = findViewById(R.id.rvGallery)
         btnCamera = findViewById(R.id.btnCamera)
-        btnGallery = findViewById(R.id.btnGallery)
+        btnGallery = findViewById(R.id.btnGalleryPick)
 
         setupMicButton(micBtn, statusText)
 
@@ -113,7 +111,6 @@ class GalleryActivity : BaseVoiceActivity() {
             }
         }
 
-        tvEmpty.visibility = if (uris.isEmpty()) android.view.View.VISIBLE else android.view.View.GONE
         recyclerView.adapter = GalleryAdapter(uris) { uri ->
             val viewIntent = Intent(Intent.ACTION_VIEW).apply {
                 setDataAndType(uri, "image/*")

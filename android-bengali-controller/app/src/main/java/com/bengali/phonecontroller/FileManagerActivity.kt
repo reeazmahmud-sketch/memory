@@ -21,8 +21,7 @@ class FileManagerActivity : BaseVoiceActivity() {
     private lateinit var statusText: TextView
     private lateinit var recyclerView: RecyclerView
     private lateinit var tvCurrentPath: TextView
-    private lateinit var tvEmpty: TextView
-    private lateinit var btnUp: Button
+    private lateinit var btnUp: ImageButton
 
     private var currentDir = Environment.getExternalStorageDirectory()
     private val history = ArrayDeque<File>()
@@ -34,10 +33,9 @@ class FileManagerActivity : BaseVoiceActivity() {
 
         micBtn = findViewById(R.id.btnMic)
         statusText = findViewById(R.id.tvStatus)
-        recyclerView = findViewById(R.id.recyclerFiles)
+        recyclerView = findViewById(R.id.rvFiles)
         tvCurrentPath = findViewById(R.id.tvCurrentPath)
-        tvEmpty = findViewById(R.id.tvEmpty)
-        btnUp = findViewById(R.id.btnUp)
+        btnUp = findViewById(R.id.btnBack)
 
         setupMicButton(micBtn, statusText)
 
@@ -75,7 +73,6 @@ class FileManagerActivity : BaseVoiceActivity() {
             ?: emptyList()
 
         adapter.updateList(files)
-        tvEmpty.visibility = if (files.isEmpty()) android.view.View.VISIBLE else android.view.View.GONE
         btnUp.isEnabled = history.isNotEmpty()
     }
 

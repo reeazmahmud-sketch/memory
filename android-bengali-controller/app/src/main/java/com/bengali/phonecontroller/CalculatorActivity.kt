@@ -20,7 +20,7 @@ class CalculatorActivity : BaseVoiceActivity() {
 
         micBtn = findViewById(R.id.btnMic)
         statusText = findViewById(R.id.tvStatus)
-        tvDisplay = findViewById(R.id.tvDisplay)
+        tvDisplay = findViewById(R.id.tvResult)
         tvExpression = findViewById(R.id.tvExpression)
 
         setupMicButton(micBtn, statusText)
@@ -40,10 +40,10 @@ class CalculatorActivity : BaseVoiceActivity() {
         findViewById<Button>(R.id.btnDot)?.setOnClickListener { appendChar(".") }
         findViewById<Button>(R.id.btnPlus)?.setOnClickListener { appendOp("+") }
         findViewById<Button>(R.id.btnMinus)?.setOnClickListener { appendOp("-") }
-        findViewById<Button>(R.id.btnMul)?.setOnClickListener { appendOp("×") }
-        findViewById<Button>(R.id.btnDiv)?.setOnClickListener { appendOp("÷") }
+        findViewById<Button>(R.id.btnMultiply)?.setOnClickListener { appendOp("×") }
+        findViewById<Button>(R.id.btnDivide)?.setOnClickListener { appendOp("÷") }
         findViewById<Button>(R.id.btnPercent)?.setOnClickListener { appendOp("%") }
-        findViewById<Button>(R.id.btnEqual)?.setOnClickListener { evaluate() }
+        findViewById<Button>(R.id.btnEquals)?.setOnClickListener { evaluate() }
         findViewById<Button>(R.id.btnClear)?.setOnClickListener { clear() }
         findViewById<Button>(R.id.btnBack)?.setOnClickListener { backspace() }
     }

@@ -14,7 +14,6 @@ class FlashlightActivity : BaseVoiceActivity() {
     private lateinit var statusText: TextView
     private lateinit var flashSwitch: SwitchCompat
     private lateinit var sosSwitch: SwitchCompat
-    private lateinit var tvFlashState: TextView
 
     private var sosRunning = false
     private val sosHandler = Handler(Looper.getMainLooper())
@@ -27,9 +26,8 @@ class FlashlightActivity : BaseVoiceActivity() {
 
         micBtn = findViewById(R.id.btnMic)
         statusText = findViewById(R.id.tvStatus)
-        flashSwitch = findViewById(R.id.switchFlash)
+        flashSwitch = findViewById(R.id.switchFlashlight)
         sosSwitch = findViewById(R.id.switchSOS)
-        tvFlashState = findViewById(R.id.tvFlashState)
 
         setupMicButton(micBtn, statusText)
 
@@ -43,11 +41,11 @@ class FlashlightActivity : BaseVoiceActivity() {
         flashSwitch.setOnCheckedChangeListener { _, isChecked ->
             if (isChecked) {
                 FlashlightHelper.turnOn(this)
-                tvFlashState.text = getString(R.string.flashlight_on)
+                statusText.text = getString(R.string.flashlight_on)
                 tts.speak(getString(R.string.tts_flashlight_on))
             } else {
                 FlashlightHelper.turnOff(this)
-                tvFlashState.text = getString(R.string.flashlight_off)
+                statusText.text = getString(R.string.flashlight_off)
                 tts.speak(getString(R.string.tts_flashlight_off))
             }
         }
@@ -62,7 +60,6 @@ class FlashlightActivity : BaseVoiceActivity() {
             }
         }
 
-        // If launched from voice command to start SOS
         if (intent.getBooleanExtra("start_sos", false)) {
             sosSwitch.isChecked = true
         }

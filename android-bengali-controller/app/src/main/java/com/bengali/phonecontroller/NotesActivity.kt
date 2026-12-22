@@ -16,8 +16,7 @@ class NotesActivity : BaseVoiceActivity() {
     private lateinit var micBtn: ImageButton
     private lateinit var statusText: TextView
     private lateinit var recyclerView: RecyclerView
-    private lateinit var tvEmpty: TextView
-    private lateinit var btnAdd: Button
+    private lateinit var btnAdd: ImageButton
 
     companion object {
         private const val PREFS = "bengali_notes"
@@ -76,9 +75,8 @@ class NotesActivity : BaseVoiceActivity() {
 
         micBtn = findViewById(R.id.btnMic)
         statusText = findViewById(R.id.tvStatus)
-        recyclerView = findViewById(R.id.recyclerNotes)
-        tvEmpty = findViewById(R.id.tvEmpty)
-        btnAdd = findViewById(R.id.btnAdd)
+        recyclerView = findViewById(R.id.rvNotes)
+        btnAdd = findViewById(R.id.btnAddNote)
 
         setupMicButton(micBtn, statusText)
 
@@ -110,7 +108,6 @@ class NotesActivity : BaseVoiceActivity() {
         notes.clear()
         notes.addAll(loadNotes(this))
         adapter.notifyDataSetChanged()
-        tvEmpty.visibility = if (notes.isEmpty()) android.view.View.VISIBLE else android.view.View.GONE
     }
 
     override fun onVoiceResult(spokenText: String) {

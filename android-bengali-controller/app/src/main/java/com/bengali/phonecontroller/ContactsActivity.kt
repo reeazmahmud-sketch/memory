@@ -16,8 +16,7 @@ class ContactsActivity : BaseVoiceActivity() {
     private lateinit var micBtn: ImageButton
     private lateinit var statusText: TextView
     private lateinit var recyclerView: RecyclerView
-    private lateinit var tvEmpty: TextView
-    private lateinit var btnAdd: Button
+    private lateinit var btnAdd: ImageButton
     private lateinit var searchView: SearchView
 
     private var allContacts = listOf<ContactItem>()
@@ -29,10 +28,9 @@ class ContactsActivity : BaseVoiceActivity() {
 
         micBtn = findViewById(R.id.btnMic)
         statusText = findViewById(R.id.tvStatus)
-        recyclerView = findViewById(R.id.recyclerContacts)
-        tvEmpty = findViewById(R.id.tvEmpty)
-        btnAdd = findViewById(R.id.btnAdd)
-        searchView = findViewById(R.id.searchView)
+        recyclerView = findViewById(R.id.rvContacts)
+        btnAdd = findViewById(R.id.btnAddContact)
+        searchView = findViewById(R.id.searchContacts)
 
         setupMicButton(micBtn, statusText)
         setupRecycler()
@@ -72,7 +70,6 @@ class ContactsActivity : BaseVoiceActivity() {
         val filtered = if (query.isBlank()) allContacts
         else allContacts.filter { it.name.contains(query, true) || it.phone.contains(query) }
         adapter.updateList(filtered)
-        tvEmpty.visibility = if (filtered.isEmpty()) android.view.View.VISIBLE else android.view.View.GONE
     }
 
     private fun setupRecycler() {
