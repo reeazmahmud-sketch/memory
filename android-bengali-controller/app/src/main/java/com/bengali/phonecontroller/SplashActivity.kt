@@ -12,8 +12,12 @@ class SplashActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_splash)
 
+        // Run any pending upgrade migrations before the user sees anything
+        AppMigration.runIfNeeded(this)
+
         Handler(Looper.getMainLooper()).postDelayed({
-            startActivity(Intent(this, MainActivity::class.java))
+            // MainActivity handles its own first-run redirect to OnboardingActivity
+            SafeLauncher.open(this, Intent(this, MainActivity::class.java))
             finish()
         }, 2200)
     }
