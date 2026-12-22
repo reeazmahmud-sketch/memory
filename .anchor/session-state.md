@@ -1,6 +1,6 @@
 # Session state (auto-saved — last known reality)
 
-_Updated: 2026-12-22 02:06:52_  ·  branch: `claude/magical-dirac-ymv599`
+_Updated: 2026-12-22 02:08:17_  ·  branch: `claude/magical-dirac-ymv599`
 
 ## Uncommitted changes
 ```
@@ -15,6 +15,7 @@ Diff stat:
 
 ## Recent commits
 ```
+8d12c94 rules: add naming conventions to decisions.md
 ee12ee2 chore: update session state checkpoint
 7c72964 rules: no numbers in folder names — descriptive names only
 f560837 chore: update session state checkpoint
@@ -22,7 +23,6 @@ f560837 chore: update session state checkpoint
 dbdde8c chore: update session state checkpoint
 98a3fd8 chore: update session state checkpoint
 3c63816 chore: update session state checkpoint
-805c502 fix: resolve remaining adapter and MainActivity compile errors
 ```
 
 ## Resume
