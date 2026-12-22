@@ -16,7 +16,7 @@ class NotesAdapter(
     class ViewHolder(view: View) : RecyclerView.ViewHolder(view) {
         val tvTitle: TextView = view.findViewById(R.id.tvNoteTitle)
         val tvContent: TextView = view.findViewById(R.id.tvNoteContent)
-        val btnRead: ImageButton = view.findViewById(R.id.btnRead)
+        val btnSpeak: ImageButton = view.findViewById(R.id.btnSpeak)
         val btnDelete: ImageButton = view.findViewById(R.id.btnDelete)
     }
 
@@ -29,7 +29,7 @@ class NotesAdapter(
         val note = notes[position]
         holder.tvTitle.text = note.title
         holder.tvContent.text = note.content
-        holder.btnRead.setOnClickListener { onRead(note) }
+        holder.btnSpeak.setOnClickListener { onRead(note) }
         holder.btnDelete.setOnClickListener { onDelete(note) }
         holder.itemView.setOnClickListener { onRead(note) }
     }

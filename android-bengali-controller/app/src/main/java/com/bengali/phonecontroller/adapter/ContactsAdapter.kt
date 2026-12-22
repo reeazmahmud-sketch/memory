@@ -17,11 +17,10 @@ class ContactsAdapter(
 ) : RecyclerView.Adapter<ContactsAdapter.ViewHolder>() {
 
     class ViewHolder(view: View) : RecyclerView.ViewHolder(view) {
-        val tvName: TextView = view.findViewById(R.id.tvName)
-        val tvPhone: TextView = view.findViewById(R.id.tvPhone)
+        val tvName: TextView = view.findViewById(R.id.tvContactName)
+        val tvPhone: TextView = view.findViewById(R.id.tvContactNumber)
         val btnCall: ImageButton = view.findViewById(R.id.btnCall)
-        val btnSMS: ImageButton = view.findViewById(R.id.btnSMS)
-        val btnSpeak: ImageButton = view.findViewById(R.id.btnSpeak)
+        val btnSms: ImageButton = view.findViewById(R.id.btnSms)
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
@@ -35,8 +34,8 @@ class ContactsAdapter(
         holder.tvName.text = contact.name
         holder.tvPhone.text = contact.phone
         holder.btnCall.setOnClickListener { onCall(contact) }
-        holder.btnSMS.setOnClickListener { onSMS(contact) }
-        holder.btnSpeak.setOnClickListener { onSpeak(contact) }
+        holder.btnSms.setOnClickListener { onSMS(contact) }
+        holder.itemView.setOnClickListener { onSpeak(contact) }
     }
 
     override fun getItemCount() = contacts.size

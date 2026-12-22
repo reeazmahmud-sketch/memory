@@ -249,11 +249,7 @@ class MainActivity : AppCompatActivity() {
         when (cmd) {
             is VoiceCommand.FlashlightOn -> {
                 say("টর্চ চালু") {
-                    // Direct hardware call with legacy fallback
-                    if (!FlashlightHelper.turnOn(this)) {
-                        say("টর্চ চালু করা যায়নি। ফ্ল্যাশলাইট স্ক্রিন খুলছি")
-                        startActivity(Intent(this, FlashlightActivity::class.java))
-                    }
+                    FlashlightHelper.turnOn(this)
                     handler.postDelayed({ startWakeListen() }, 400)
                 }
             }
