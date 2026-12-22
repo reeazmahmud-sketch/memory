@@ -1,6 +1,6 @@
 # Session state (auto-saved — last known reality)
 
-_Updated: 2026-12-22 01:14:53_  ·  branch: `claude/magical-dirac-ymv599`
+_Updated: 2026-12-22 01:16:35_  ·  branch: `claude/magical-dirac-ymv599`
 
 ## Uncommitted changes
 ```
@@ -15,6 +15,7 @@ Diff stat:
 
 ## Recent commits
 ```
+b580f8d fix: move GitHub Actions workflow to repository root
 39eeec7 chore: update session state checkpoint
 9825a4a ci: add GitHub Actions workflow to build ALO debug APK
 1a625f0 chore: update session state checkpoint
@@ -22,7 +23,6 @@ Diff stat:
 efed38e feat: complete ALO voice assistant redesign with onboarding
 101ab22 chore: update session state checkpoint
 2996299 chore: update session state checkpoint
-0ccf81d chore: update session state checkpoint
 ```
 
 ## Resume
