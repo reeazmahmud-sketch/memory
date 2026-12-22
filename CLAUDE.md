@@ -5,6 +5,7 @@
 
 ### Implicit Rules
 - File creation rule: every new file MUST start with the correct header from memory/file-creation-headers-template.md before any content. Regular files use the Regular File Header; Python CLI tools use the Python CLI Script Template. Lowercase filenames, no dates in filenames, version as MAJOR.MINOR.PATCH. Do not hardcode paths, model names, usernames, or port numbers.
+- MISTAKE LOGGING — MANDATORY: Any time a mistake is caught and corrected, immediately add an entry to memory/decisions.md BEFORE moving on. Format: what went wrong, correct way, why it matters. Commit and push right after. This applies to all agents, all sessions, no exceptions. The library grows smarter with every mistake recorded.
 - FILE NAMING — ABSOLUTE RULE: NEVER put a date, timestamp, or version number in a filename. No exceptions. All metadata (date created, version, author, description) belongs ONLY inside the file header at the top of the file. Filename = the name only (e.g. android-build-fixer.md, facts.md, build-config.gradle).
 - FOLDER NAMING — ABSOLUTE RULE: NEVER use numbers in folder or subfolder names. Numbers like "08-AGENTS" are for the user's personal reference only and must never appear in actual folder names in the codebase or agent workspace. Each folder is named by what it IS, not a number (e.g. "agents/" not "08-agents/", "memory/" not "03-memory/"). If a structure changes later, a name survives — a number becomes meaningless.
 - Dev branch: claude/sleepy-darwin-rutj75 — all commits go here, never main.
