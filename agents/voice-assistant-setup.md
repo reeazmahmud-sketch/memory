@@ -52,7 +52,7 @@ python agents/voice-assistant.py --debug
 ## Environment variables (alternative to flags)
 
 ```bash
-export WEAVER_WAKE_WORD=zeus
+export WEAVER_WAKE_WORD=alo
 export WEAVER_GATEWAY_URL=http://127.0.0.1:8766
 export WEAVER_LANG=en-US
 python agents/voice-assistant.py
@@ -77,7 +77,7 @@ Every command is sent as:
   "trace_id": "<uuid>",
   "timestamp": "<ISO-8601 UTC>",
   "source": "voice-assistant",
-  "wake_word": "zeus",
+  "wake_word": "alo",
   "modality": "voice",
   "command": "what you said"
 }

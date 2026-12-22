@@ -65,3 +65,13 @@ things are built the way they are.
 **Correct**: `android-build-fixer.md`, `agents/`, `memory/`
 **Reported by**: User — 2026-12-22
 **Rule enforced in**: CLAUDE.md, memory/FACTS.md
+
+---
+
+## 2026-12-22 — Wrong wake word used in voice assistant
+
+**What went wrong:** Set the default wake word to "zeus" (a Weaver Engine internal agent name) in the voice assistant bot.
+
+**Correct way:** The app is named ALO (আলো, Bengali for "light") — that is the product identity and the wake word must match. Default wake word = "alo". The app says "ALO is ready."
+
+**Why it matters:** The wake word is the user's first interaction with the app every single time. Getting it wrong breaks the entire brand identity — especially for a Bengali-language product. Never default to internal system names (Zeus, LORD, TITANS) for user-facing features.

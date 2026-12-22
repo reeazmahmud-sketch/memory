@@ -195,7 +195,7 @@ def run(wake_word: str, gateway_url: str, lang: str):
 
     tts = _make_tts()
 
-    speak(tts, f"The Weaver Engine is ready. Say {wake_word} to begin.")
+    speak(tts, f"ALO is ready. Say {wake_word} to begin.")
     log.info("Listening for wake word '%s' | gateway: %s | lang: %s",
              wake_word, gateway_url, lang)
 
@@ -242,8 +242,8 @@ def main():
     )
     p.add_argument(
         "--wake-word",
-        default=os.environ.get("WEAVER_WAKE_WORD", "zeus"),
-        help="Wake word to listen for (default: zeus, env: WEAVER_WAKE_WORD)",
+        default=os.environ.get("WEAVER_WAKE_WORD", "alo"),
+        help="Wake word to listen for (default: alo, env: WEAVER_WAKE_WORD)",
     )
     p.add_argument(
         "--gateway",

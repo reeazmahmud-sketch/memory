@@ -1,6 +1,6 @@
 # Session state (auto-saved — last known reality)
 
-_Updated: 2026-12-22 02:33:29_  ·  branch: `claude/magical-dirac-ymv599`
+_Updated: 2026-12-22 02:33:40_  ·  branch: `claude/magical-dirac-ymv599`
 
 ## Uncommitted changes
 ```
@@ -15,6 +15,7 @@ Diff stat:
 
 ## Recent commits
 ```
+587a7cc chore: update session state checkpoint
 b4423fa feat: add Siri-like voice assistant front-door bot for The Weaver Engine
 b2485e2 chore: update session state checkpoint
 b9ae16e chore: update session state checkpoint
@@ -22,7 +23,6 @@ a8eca02 rules: add mistake-logging mandate to CLAUDE.md, symlink CLAUDE.md into 
 321f24b chore: update session state checkpoint
 9267c9f chore: update session state checkpoint
 8d12c94 rules: add naming conventions to decisions.md
-ee12ee2 chore: update session state checkpoint
 ```
 
 ## Resume
