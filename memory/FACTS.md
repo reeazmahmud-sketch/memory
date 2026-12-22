@@ -51,6 +51,13 @@ true across sessions. Each entry is immutable until explicitly superseded.
 - Memory encryption: plaintext (fingerprint/binary lock — planned)
 - Stop hook enforces no uncommitted/unpushed state before Claude exits
 
+## File Naming Rules
+
+- **NEVER** put a date, timestamp, or version number in a filename
+- All metadata (date, version, author) goes in the file header only
+- Filenames are descriptive names only: `android-build-fixer.md`, `facts.md`, `build-config.gradle`
+- This rule applies to every file created in this project, forever
+
 ## Installed on
 
 - Date: 2026-12-16

@@ -5,6 +5,7 @@
 
 ### Implicit Rules
 - File creation rule: every new file MUST start with the correct header from memory/file-creation-headers-template.md before any content. Regular files use the Regular File Header; Python CLI tools use the Python CLI Script Template. Lowercase filenames, no dates in filenames, version as MAJOR.MINOR.PATCH. Do not hardcode paths, model names, usernames, or port numbers.
+- FILE NAMING — ABSOLUTE RULE: NEVER put a date, timestamp, or version number in a filename. No exceptions. All metadata (date created, version, author, description) belongs ONLY inside the file header at the top of the file. Filename = the name only (e.g. android-build-fixer.md, facts.md, build-config.gradle).
 - Dev branch: claude/sleepy-darwin-rutj75 — all commits go here, never main.
 - MCP server canonical name: TGS (The Gateway Server) — never 'agentmemory' or 'gateway-server'.
 - agentmemory-mcp globally installed at /opt/node22/lib/node_modules/@agentmemory/mcp.
