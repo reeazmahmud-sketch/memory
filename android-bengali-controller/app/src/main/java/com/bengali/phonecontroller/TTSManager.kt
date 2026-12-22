@@ -59,7 +59,11 @@ class TTSManager(private val context: Context) {
         if (onDone != null) {
             tts?.setOnUtteranceProgressListener(object : UtteranceProgressListener() {
                 override fun onStart(utteranceId: String?) {}
-                override fun onDone(utteranceId: String?) { onDone() }
+                override fun onDone(utteranceId: String?) {
+                    // UtteranceProgressListener callbacks can arrive on a background thread.
+                    // SpeechRecognizer.startListening() requires the main thread, so post there.
+                    android.os.Handler(android.os.Looper.getMainLooper()).post { onDone() }
+                }
                 override fun onError(utteranceId: String?) {}
             })
         }
