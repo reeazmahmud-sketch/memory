@@ -13,11 +13,10 @@
         android:layout_height="220dp"
         android:background="@drawable/bg_alo_glow"
         android:alpha="0.5"
+        android:layout_marginTop="150dp"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintVerticalBias="0.37"/>
+        app:layout_constraintEnd_toEndOf="parent"/>
 
     <!-- The ALO orb — tap to activate -->
     <View
@@ -29,11 +28,10 @@
         android:clickable="true"
         android:focusable="true"
         android:foreground="?attr/selectableItemBackgroundBorderless"
+        android:layout_marginTop="170dp"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintVerticalBias="0.37"/>
+        app:layout_constraintEnd_toEndOf="parent"/>
 
     <!-- App name -->
     <TextView
