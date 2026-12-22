@@ -52,4 +52,5 @@
     <color name="text_on_dark">#1C1C1E</color>
     <color name="text_on_dark_dim">#636366</color>
     <color name="text_on_dark_faint">#8E8E93</color>
+    <color name="ic_launcher_background">#FFFFFF</color>
 </resources>
