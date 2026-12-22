@@ -166,4 +166,6 @@
     <string name="controls_brightness">উজ্জ্বলতা</string>
     <string name="controls_volume">ভলিউম</string>
     <string name="back">পেছনে</string>
+    <string name="calc_error">হিসাবে ভুল হয়েছে</string>
+    <string name="gallery_saved">ছবি সেভ হয়েছে</string>
 </resources>
