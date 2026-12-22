@@ -51,12 +51,14 @@ true across sessions. Each entry is immutable until explicitly superseded.
 - Memory encryption: plaintext (fingerprint/binary lock — planned)
 - Stop hook enforces no uncommitted/unpushed state before Claude exits
 
-## File Naming Rules
+## File & Folder Naming Rules
 
 - **NEVER** put a date, timestamp, or version number in a filename
+- **NEVER** use numbers in folder or subfolder names (e.g. "08-agents" → "agents", "03-memory" → "memory")
+- Numbers like "08-AGENTS" are the user's personal reference labels only — they never appear in actual folder names
 - All metadata (date, version, author) goes in the file header only
-- Filenames are descriptive names only: `android-build-fixer.md`, `facts.md`, `build-config.gradle`
-- This rule applies to every file created in this project, forever
+- Filenames and folder names are descriptive names only: `agents/`, `memory/`, `android-build-fixer.md`
+- These rules apply to every file and folder created in this project, forever
 
 ## Installed on
 
