@@ -1,6 +1,6 @@
 # Session state (auto-saved — last known reality)
 
-_Updated: 2026-12-22 07:07:31_  ·  branch: `claude/magical-dirac-ymv599`
+_Updated: 2026-12-22 23:20:13_  ·  branch: `claude/magical-dirac-ymv599`
 
 ## Uncommitted changes
 ```
@@ -15,14 +15,14 @@ Diff stat:
 
 ## Recent commits
 ```
+6a187cc fix: splash-then-exit crash on Android 11 Go Edition
+30bcea3 chore: update session state checkpoint
 53bc1ed fix: remove duplicate ic_launcher_foreground.xml (conflicted with new PNG icon)
 46cc583 chore: update session state checkpoint
 2046e5f feat: add lotus-sun logo as ALO app icon (all mipmap sizes)
 f6bb958 chore: update session state checkpoint
 3f8671a chore: update session state checkpoint
 bc43912 chore: update session state checkpoint
-fa0efde chore: update session state checkpoint
-9d58d21 chore: update session state checkpoint
 ```
 
 ## Resume
