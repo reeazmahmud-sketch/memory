@@ -1,6 +1,6 @@
 # Session state (auto-saved — last known reality)
 
-_Updated: 2026-12-22 03:38:32_  ·  branch: `claude/magical-dirac-ymv599`
+_Updated: 2026-12-22 04:26:18_  ·  branch: `claude/magical-dirac-ymv599`
 
 ## Uncommitted changes
 ```
@@ -15,14 +15,14 @@ Diff stat:
 
 ## Recent commits
 ```
+b96cc8e docs: log TTS navigation deadlock and SpeechRecognizer null crash lessons
+050447f fix: crash on launch + iOS frosted glass redesign
+62ea74e chore: update session state checkpoint
 7629b16 chore: update session state checkpoint
 b2b5458 chore: update session state checkpoint
 1e76831 fix: change default wake word from zeus to alo (আলো) — ALO is the product name
 587a7cc chore: update session state checkpoint
 b4423fa feat: add Siri-like voice assistant front-door bot for The Weaver Engine
-b2485e2 chore: update session state checkpoint
-b9ae16e chore: update session state checkpoint
-a8eca02 rules: add mistake-logging mandate to CLAUDE.md, symlink CLAUDE.md into memory library
 ```
 
 ## Resume
