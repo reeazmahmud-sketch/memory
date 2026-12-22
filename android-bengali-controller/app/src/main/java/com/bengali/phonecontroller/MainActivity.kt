@@ -1,27 +1,49 @@
 package com.bengali.phonecontroller
 
 import android.Manifest
+import android.animation.AnimatorSet
+import android.animation.ObjectAnimator
+import android.animation.ValueAnimator
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Bundle
-import android.widget.ImageButton
+import android.os.Handler
+import android.os.Looper
+import android.speech.RecognitionListener
+import android.speech.RecognizerIntent
+import android.speech.SpeechRecognizer
+import android.view.View
+import android.view.animation.LinearInterpolator
+import android.widget.LinearLayout
 import android.widget.TextView
-import androidx.cardview.widget.CardView
+import androidx.appcompat.app.AppCompatActivity
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import com.bengali.phonecontroller.VoiceCommandProcessor.VoiceCommand
 
-/**
- * Home screen — large icon grid + big mic button.
- * No reading required: every tap speaks the action name, voice controls everything.
- */
-class MainActivity : BaseVoiceActivity() {
+class MainActivity : AppCompatActivity() {
 
-    private lateinit var micBtn: ImageButton
-    private lateinit var statusText: TextView
+    private enum class AloState { IDLE, WAKE_LISTEN, ACTIVE_LISTEN, PROCESSING, SPEAKING }
+
+    private lateinit var tts: TTSManager
+    private lateinit var recognizer: SpeechRecognizer
+    private lateinit var orbView: View
+    private lateinit var orbGlow: View
+    private lateinit var tvStatus: TextView
+    private lateinit var tvTranscript: TextView
+    private lateinit var btnAllApps: LinearLayout
+
+    private var state = AloState.IDLE
+    private var pulseAnim: AnimatorSet? = null
+    private val handler = Handler(Looper.getMainLooper())
+    private var pendingCallName: String? = null
+    private var pendingSmsName: String? = null
+
+    // How many times in a row we failed to understand — used to give progressively helpful hints
+    private var missCount = 0
 
     companion object {
-        private val RUNTIME_PERMISSIONS = arrayOf(
+        private val PERMISSIONS = arrayOf(
             Manifest.permission.RECORD_AUDIO,
             Manifest.permission.READ_CONTACTS,
             Manifest.permission.WRITE_CONTACTS,
@@ -29,153 +51,415 @@ class MainActivity : BaseVoiceActivity() {
             Manifest.permission.SEND_SMS,
             Manifest.permission.CAMERA,
         )
-        private const val REQ_ALL_PERMS = 200
+        private const val REQ_PERMS = 200
+
+        // What ALO can do — spoken aloud when user asks for help
+        private const val HELP_SCRIPT = """আলো যা করতে পারে:
+টর্চ জ্বালান বা নেভান — বলুন "টর্চ চালু" বা "আলো দাও"।
+ফোন করুন — বলুন "রহিমকে ফোন করো"।
+বার্তা পাঠান — বলুন "করিমকে এসএমএস দাও"।
+ছবি দেখুন — বলুন "ছবি দেখাও"।
+পরিচিতি খুলুন — বলুন "ফোন নম্বর দেখাও"।
+হিসাব করুন — বলুন "ক্যালকুলেটর"।
+ব্যাটারি জানুন — বলুন "ব্যাটারি কত"।
+ইন্টারনেট চালু করুন — বলুন "ওয়াইফাই চালু"।
+সব অ্যাপ — বলুন "সব দেখাও"।"""
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
 
-        micBtn = findViewById(R.id.btnMic)
-        statusText = findViewById(R.id.tvStatus)
+        // Show onboarding on first launch
+        if (!OnboardingActivity.hasCompletedOnboarding(this)) {
+            startActivity(Intent(this, OnboardingActivity::class.java))
+            finish()
+            return
+        }
 
-        setupMicButton(micBtn, statusText)
-        setupMenuCards()
-        requestAllPermissions()
+        orbView = findViewById(R.id.orbView)
+        orbGlow = findViewById(R.id.orbGlow)
+        tvStatus = findViewById(R.id.tvStatus)
+        tvTranscript = findViewById(R.id.tvTranscript)
+        btnAllApps = findViewById(R.id.btnAllApps)
 
-        // Welcome message after a brief delay
-        micBtn.postDelayed({
-            tts.speak(getString(R.string.tts_welcome))
-        }, 800)
+        tts = TTSManager(this)
+
+        orbView.setOnClickListener { onOrbTapped() }
+        btnAllApps.setOnClickListener {
+            startActivity(Intent(this, ManualModeActivity::class.java))
+        }
+
+        setupSpeechRecognizer()
+        requestMissingPermissions()
+        startIdlePulse()
+
+        handler.postDelayed({
+            tts.speak(getString(R.string.alo_welcome)) {
+                startWakeListen()
+            }
+        }, 700)
     }
 
-    private fun setupMenuCards() {
-        cardAction(R.id.cardFlashlight, getString(R.string.menu_flashlight)) {
-            tts.speak(getString(R.string.menu_flashlight))
-            startActivity(Intent(this, FlashlightActivity::class.java))
+    // ── Speech recognizer ─────────────────────────────────────────────────
+
+    private fun setupSpeechRecognizer() {
+        recognizer = SpeechRecognizer.createSpeechRecognizer(this)
+        recognizer.setRecognitionListener(object : RecognitionListener {
+            override fun onResults(results: Bundle?) {
+                val text = results
+                    ?.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION)
+                    ?.firstOrNull() ?: run { restart(); return }
+                onSpeechResult(text)
+            }
+            override fun onError(error: Int) {
+                // ERROR_NO_MATCH or ERROR_SPEECH_TIMEOUT — restart silently
+                restart()
+            }
+            override fun onReadyForSpeech(params: Bundle?) {}
+            override fun onBeginningOfSpeech() {}
+            override fun onRmsChanged(rmsdB: Float) {}
+            override fun onBufferReceived(buffer: ByteArray?) {}
+            override fun onEndOfSpeech() {}
+            override fun onEvent(eventType: Int, params: Bundle?) {}
+            override fun onPartialResults(partialResults: Bundle?) {}
+        })
+    }
+
+    private fun listenFor(language: String = "bn-IN") {
+        val intent = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {
+            putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
+            putExtra(RecognizerIntent.EXTRA_LANGUAGE, language)
+            putExtra(RecognizerIntent.EXTRA_LANGUAGE_PREFERENCE, language)
+            putExtra(RecognizerIntent.EXTRA_ONLY_RETURN_LANGUAGE_PREFERENCE, false)
         }
-        cardAction(R.id.cardContacts, getString(R.string.menu_contacts)) {
-            tts.speak(getString(R.string.menu_contacts))
-            startActivity(Intent(this, ContactsActivity::class.java))
-        }
-        cardAction(R.id.cardGallery, getString(R.string.menu_gallery)) {
-            tts.speak(getString(R.string.menu_gallery))
-            startActivity(Intent(this, GalleryActivity::class.java))
-        }
-        cardAction(R.id.cardNotes, getString(R.string.menu_notes)) {
-            tts.speak(getString(R.string.menu_notes))
-            startActivity(Intent(this, NotesActivity::class.java))
-        }
-        cardAction(R.id.cardCalculator, getString(R.string.menu_calculator)) {
-            tts.speak(getString(R.string.menu_calculator))
-            startActivity(Intent(this, CalculatorActivity::class.java))
-        }
-        cardAction(R.id.cardPhoneInfo, getString(R.string.menu_phone_info)) {
-            tts.speak(getString(R.string.menu_phone_info))
-            startActivity(Intent(this, PhoneInfoActivity::class.java))
-        }
-        cardAction(R.id.cardControls, getString(R.string.menu_controls)) {
-            tts.speak(getString(R.string.menu_controls))
-            startActivity(Intent(this, ControlsActivity::class.java))
-        }
-        cardAction(R.id.cardFiles, getString(R.string.menu_file_manager)) {
-            tts.speak(getString(R.string.menu_file_manager))
-            startActivity(Intent(this, FileManagerActivity::class.java))
-        }
-        cardAction(R.id.cardBrowser, getString(R.string.menu_browser)) {
-            tts.speak(getString(R.string.tts_open_browser))
-            val intent = Intent(Intent.ACTION_VIEW,
-                android.net.Uri.parse("https://www.google.com"))
-            startActivity(intent)
+        try { recognizer.startListening(intent) } catch (_: Exception) { restart() }
+    }
+
+    private fun startWakeListen() {
+        setState(AloState.WAKE_LISTEN)
+        listenFor("bn-IN")
+    }
+
+    private fun startCommandListen() {
+        setState(AloState.ACTIVE_LISTEN)
+        listenFor("bn-IN")
+    }
+
+    private fun restart() {
+        handler.postDelayed({ if (!isDestroyed) startWakeListen() }, 400)
+    }
+
+    // ── Speech result routing ─────────────────────────────────────────────
+
+    private fun onSpeechResult(text: String) {
+        val lower = text.lowercase()
+        when (state) {
+            AloState.WAKE_LISTEN -> {
+                val isWake = lower.contains("আলো") || lower.contains("alo") ||
+                        lower.contains("hello") || lower.contains("হ্যালো") ||
+                        lower.contains("আলে") || lower.contains("এলো")
+                if (isWake) activateAlo() else restart()
+            }
+            AloState.ACTIVE_LISTEN -> {
+                tvTranscript.text = text
+                // If still in a pending conversation step, handle that first
+                handlePendingConversation(text) ?: processCommand(text)
+            }
+            else -> restart()
         }
     }
 
-    private fun cardAction(id: Int, speakText: String, action: () -> Unit) {
-        findViewById<CardView>(id)?.setOnClickListener {
-            action()
+    private fun activateAlo() {
+        setState(AloState.SPEAKING)
+        animateActivation()
+        missCount = 0
+        tts.speak(getString(R.string.alo_greeting)) { startCommandListen() }
+    }
+
+    private fun onOrbTapped() {
+        if (state == AloState.WAKE_LISTEN || state == AloState.IDLE) {
+            recognizer.stopListening()
+            activateAlo()
         }
     }
 
-    override fun onVoiceResult(spokenText: String) {
-        val cmd = VoiceCommandProcessor.parse(spokenText)
+    // ── Pending conversation (call confirm / SMS body) ────────────────────
 
-        // Handle call / SMS from home screen with multi-step flow
-        when (cmd) {
-            is VoiceCommand.CallPerson -> {
-                if (cmd.name.isBlank()) {
-                    tts.speak(getString(R.string.tts_say_name)) {
-                        startListening(statusText)
+    /**
+     * Returns true if the text was consumed by a pending multi-step flow.
+     */
+    private fun handlePendingConversation(text: String): Boolean? {
+        val lower = text.lowercase()
+
+        pendingCallName?.let { name ->
+            pendingCallName = null
+            if (lower.contains("হ্যাঁ") || lower.contains("করো") || lower.contains("yes") || lower.contains("ঠিক")) {
+                val number = ContactsHelper.findNumberByName(this, name)
+                if (number != null && ContextCompat.checkSelfPermission(this, Manifest.permission.CALL_PHONE) == PackageManager.PERMISSION_GRANTED) {
+                    say("$name কে ফোন করছি") {
+                        startActivity(Intent(Intent.ACTION_CALL, android.net.Uri.parse("tel:$number")))
+                        handler.postDelayed({ startWakeListen() }, 400)
                     }
                 } else {
-                    initiateCall(cmd.name)
+                    say("$name এর নম্বর পাওয়া যায়নি")
                 }
-                return
+            } else {
+                say("ঠিক আছে, বাতিল করা হলো")
+            }
+            return true
+        }
+
+        pendingSmsName?.let { name ->
+            pendingSmsName = null
+            val number = ContactsHelper.findNumberByName(this, name)
+            if (number != null) {
+                try {
+                    android.telephony.SmsManager.getDefault().sendTextMessage(number, null, text, null, null)
+                    say("$name কে বার্তা পাঠানো হয়েছে")
+                } catch (_: Exception) {
+                    say("দুঃখিত, বার্তা পাঠানো যায়নি। আবার চেষ্টা করুন।")
+                }
+            } else {
+                say("$name পরিচিতিতে নেই")
+            }
+            return true
+        }
+
+        return null
+    }
+
+    // ── Command processing ────────────────────────────────────────────────
+
+    private fun processCommand(text: String) {
+        setState(AloState.PROCESSING)
+        val lower = text.lowercase()
+
+        // Help command — spoken aloud so illiterate user learns by listening
+        if (lower.contains("সাহায্য") || lower.contains("কী করতে") || lower.contains("কি করতে") ||
+            lower.contains("কী বলবো") || lower.contains("কি বলবো") || lower.contains("help") ||
+            lower.contains("কী কী") || lower.contains("কি কি")) {
+            say(HELP_SCRIPT)
+            missCount = 0
+            return
+        }
+
+        val cmd = VoiceCommandProcessor.parse(text)
+
+        when (cmd) {
+            is VoiceCommand.FlashlightOn -> {
+                say("টর্চ চালু") {
+                    // Direct hardware call with legacy fallback
+                    if (!FlashlightHelper.turnOn(this)) {
+                        say("টর্চ চালু করা যায়নি। ফ্ল্যাশলাইট স্ক্রিন খুলছি")
+                        startActivity(Intent(this, FlashlightActivity::class.java))
+                    }
+                    handler.postDelayed({ startWakeListen() }, 400)
+                }
+            }
+            is VoiceCommand.FlashlightOff -> {
+                say("টর্চ বন্ধ") {
+                    FlashlightHelper.turnOff(this)
+                    handler.postDelayed({ startWakeListen() }, 400)
+                }
+            }
+            is VoiceCommand.FlashlightSOS -> launch(FlashlightActivity::class.java, "জরুরি সংকেত চালু করছি")
+            is VoiceCommand.OpenContacts -> launch(ContactsActivity::class.java, "পরিচিতি খুলছি")
+            is VoiceCommand.OpenGallery, is VoiceCommand.OpenCamera -> launch(GalleryActivity::class.java, "ছবি খুলছি")
+            is VoiceCommand.OpenCalculator -> launch(CalculatorActivity::class.java, "ক্যালকুলেটর খুলছি")
+            is VoiceCommand.OpenPhoneInfo -> launch(PhoneInfoActivity::class.java, "ফোন তথ্য দেখাচ্ছি")
+            is VoiceCommand.OpenControls, is VoiceCommand.OpenSettings -> launch(ControlsActivity::class.java, "সেটিংস খুলছি")
+            is VoiceCommand.OpenNotes -> launch(NotesActivity::class.java, "নোট খুলছি")
+            is VoiceCommand.OpenFiles -> launch(FileManagerActivity::class.java, "ফাইল খুলছি")
+            is VoiceCommand.OpenBrowser -> {
+                say("ব্রাউজার খুলছি") {
+                    try {
+                        startActivity(Intent(Intent.ACTION_VIEW, android.net.Uri.parse("https://www.google.com")))
+                    } catch (_: Exception) {
+                        say("ব্রাউজার খোলা যায়নি")
+                    }
+                    handler.postDelayed({ startWakeListen() }, 400)
+                }
+            }
+            is VoiceCommand.CallPerson -> {
+                val name = cmd.name.trim()
+                if (name.isBlank()) {
+                    say("কার নাম বলুন?") { startCommandListen() }
+                } else {
+                    val number = ContactsHelper.findNumberByName(this, name)
+                    if (number != null) {
+                        say("$name কে ফোন করবো?") {
+                            pendingCallName = name
+                            startCommandListen()
+                        }
+                    } else {
+                        say("$name এর নম্বর পরিচিতিতে নেই। পরিচিতি খুলবো?") {
+                            pendingCallName = null
+                            // Open contacts so they can add the number
+                            startActivity(Intent(this, ContactsActivity::class.java))
+                            handler.postDelayed({ startWakeListen() }, 400)
+                        }
+                    }
+                }
             }
             is VoiceCommand.SendSMS -> {
-                if (cmd.name.isBlank()) {
-                    tts.speak(getString(R.string.tts_say_name)) {
-                        startListening(statusText)
-                    }
+                val name = cmd.name.trim()
+                if (name.isBlank()) {
+                    say("কার কাছে বার্তা পাঠাবো?") { startCommandListen() }
                 } else {
-                    initiateSMS(cmd.name)
+                    say("$name কে কী বলতে চান?") {
+                        pendingSmsName = name
+                        startCommandListen()
+                    }
                 }
-                return
             }
             is VoiceCommand.SaveContact -> {
-                tts.speak(getString(R.string.tts_say_name)) {
-                    startActivity(Intent(this, AddContactActivity::class.java)
-                        .putExtra("voice_mode", true))
+                say("নতুন পরিচিতি যোগ করছি") {
+                    startActivity(Intent(this, AddContactActivity::class.java).putExtra("voice_mode", true))
+                    handler.postDelayed({ startWakeListen() }, 400)
                 }
-                return
             }
-            else -> {}
-        }
-
-        if (!handleGlobalCommand(cmd, spokenText)) {
-            tts.speak(getString(R.string.voice_not_understood))
+            is VoiceCommand.CheckBattery -> {
+                val pct = BatteryHelper.getBatteryPercent(this)
+                say("ব্যাটারি $pct শতাংশ")
+                missCount = 0
+            }
+            is VoiceCommand.WifiOn -> {
+                say("ওয়াইফাই সেটিংস খুলছি") {
+                    try { startActivity(Intent(android.provider.Settings.ACTION_WIFI_SETTINGS)) }
+                    catch (_: Exception) { launch(ControlsActivity::class.java, "") }
+                    handler.postDelayed({ startWakeListen() }, 400)
+                }
+            }
+            is VoiceCommand.WifiOff -> launch(ControlsActivity::class.java, "নেটওয়ার্ক সেটিংস খুলছি")
+            is VoiceCommand.BluetoothOn -> {
+                try { android.bluetooth.BluetoothAdapter.getDefaultAdapter()?.enable() } catch (_: Exception) {}
+                say("ব্লুটুথ চালু হচ্ছে")
+            }
+            is VoiceCommand.BluetoothOff -> {
+                try { android.bluetooth.BluetoothAdapter.getDefaultAdapter()?.disable() } catch (_: Exception) {}
+                say("ব্লুটুথ বন্ধ হচ্ছে")
+            }
+            else -> {
+                missCount++
+                // After 2 misses, give a contextual hint; after 4, speak the help script
+                val notUnderstood = when {
+                    missCount >= 4 -> { missCount = 0; HELP_SCRIPT }
+                    missCount >= 2 -> "বুঝতে পারিনি। বলুন 'টর্চ চালু', 'ফোন করো', বা 'সাহায্য' বলুন সব কমান্ড শুনতে।"
+                    else -> "বুঝতে পারিনি। আবার বলুন।"
+                }
+                say(notUnderstood)
+            }
         }
     }
 
-    private fun initiateCall(name: String) {
-        val number = ContactsHelper.findNumberByName(this, name)
-        if (number != null) {
-            tts.speak("${getString(R.string.tts_calling)} $name")
-            val callIntent = Intent(Intent.ACTION_CALL,
-                android.net.Uri.parse("tel:$number"))
-            if (ContextCompat.checkSelfPermission(this, Manifest.permission.CALL_PHONE)
-                == PackageManager.PERMISSION_GRANTED) {
-                startActivity(callIntent)
-            } else {
-                tts.speak(getString(R.string.permission_required))
-            }
-        } else {
-            tts.speak("$name ${getString(R.string.tts_contact_not_found)}")
+    // ── Helpers ───────────────────────────────────────────────────────────
+
+    private fun say(msg: String, then: (() -> Unit)? = null) {
+        setState(AloState.SPEAKING)
+        tts.speak(msg) {
+            then?.invoke() ?: handler.postDelayed({ startWakeListen() }, 400)
         }
     }
 
-    private fun initiateSMS(name: String) {
-        val number = ContactsHelper.findNumberByName(this, name)
-        if (number != null) {
-            tts.speak(getString(R.string.tts_say_message)) {
-                startListening(statusText)
-            }
-            // Store pending SMS target
-            pendingSmsNumber = number
-            pendingSmsName = name
-        } else {
-            tts.speak("$name ${getString(R.string.tts_contact_not_found)}")
+    private fun launch(activity: Class<*>, msg: String) {
+        say(msg) {
+            startActivity(Intent(this, activity))
+            handler.postDelayed({ startWakeListen() }, 400)
         }
     }
 
-    private var pendingSmsNumber: String? = null
-    private var pendingSmsName: String? = null
+    // ── State & animation ─────────────────────────────────────────────────
 
-    private fun requestAllPermissions() {
-        val missing = RUNTIME_PERMISSIONS.filter {
+    private fun setState(s: AloState) {
+        state = s
+        handler.post {
+            tvStatus.text = when (s) {
+                AloState.IDLE -> "চাপুন বা বলুন 'আলো'"
+                AloState.WAKE_LISTEN -> "শুনছি…"
+                AloState.ACTIVE_LISTEN -> "বলুন…"
+                AloState.PROCESSING -> "বুঝছি…"
+                AloState.SPEAKING -> "আলো বলছে…"
+            }
+            when (s) {
+                AloState.IDLE, AloState.WAKE_LISTEN -> startIdlePulse()
+                AloState.ACTIVE_LISTEN -> startFastPulse()
+                AloState.PROCESSING -> startSpinPulse()
+                AloState.SPEAKING -> startSpeakPulse()
+            }
+        }
+    }
+
+    private fun startIdlePulse() {
+        pulseAnim?.cancel()
+        val sx = anim(orbView, "scaleX", 1f, 1.06f, 2000L)
+        val sy = anim(orbView, "scaleY", 1f, 1.06f, 2000L)
+        val ga = anim(orbGlow, "alpha", 0.3f, 0.55f, 2000L)
+        pulseAnim = AnimatorSet().also { it.playTogether(sx, sy, ga); it.start() }
+    }
+
+    private fun startFastPulse() {
+        pulseAnim?.cancel()
+        val sx = anim(orbView, "scaleX", 1f, 1.18f, 450L)
+        val sy = anim(orbView, "scaleY", 1f, 1.18f, 450L)
+        val ga = anim(orbGlow, "alpha", 0.5f, 1f, 450L)
+        pulseAnim = AnimatorSet().also { it.playTogether(sx, sy, ga); it.start() }
+    }
+
+    private fun startSpinPulse() {
+        pulseAnim?.cancel()
+        val rot = ObjectAnimator.ofFloat(orbView, "rotation", 0f, 360f).apply {
+            repeatCount = ValueAnimator.INFINITE; duration = 1200; interpolator = LinearInterpolator()
+        }
+        val ga = anim(orbGlow, "alpha", 0.4f, 0.9f, 600L)
+        pulseAnim = AnimatorSet().also { it.playTogether(rot, ga); it.start() }
+    }
+
+    private fun startSpeakPulse() {
+        pulseAnim?.cancel()
+        val sx = anim(orbView, "scaleX", 0.95f, 1.1f, 280L)
+        val sy = anim(orbView, "scaleY", 1.1f, 0.95f, 280L)
+        val ga = anim(orbGlow, "alpha", 0.6f, 1f, 280L)
+        pulseAnim = AnimatorSet().also { it.playTogether(sx, sy, ga); it.start() }
+    }
+
+    private fun anim(v: View, prop: String, from: Float, to: Float, dur: Long) =
+        ObjectAnimator.ofFloat(v, prop, from, to).apply {
+            repeatCount = ValueAnimator.INFINITE; repeatMode = ValueAnimator.REVERSE; duration = dur
+        }
+
+    private fun animateActivation() {
+        orbView.animate().scaleX(1.3f).scaleY(1.3f).setDuration(140).withEndAction {
+            orbView.animate().scaleX(1f).scaleY(1f).setDuration(140).start()
+        }.start()
+    }
+
+    // ── Permissions ───────────────────────────────────────────────────────
+
+    private fun requestMissingPermissions() {
+        val missing = PERMISSIONS.filter {
             ContextCompat.checkSelfPermission(this, it) != PackageManager.PERMISSION_GRANTED
         }
-        if (missing.isNotEmpty()) {
-            ActivityCompat.requestPermissions(this, missing.toTypedArray(), REQ_ALL_PERMS)
-        }
+        if (missing.isNotEmpty()) ActivityCompat.requestPermissions(this, missing.toTypedArray(), REQ_PERMS)
+    }
+
+    // ── Lifecycle ─────────────────────────────────────────────────────────
+
+    override fun onPause() {
+        super.onPause()
+        try { recognizer.stopListening() } catch (_: Exception) {}
+    }
+
+    override fun onResume() {
+        super.onResume()
+        if (!isFinishing) handler.postDelayed({ startWakeListen() }, 600)
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        pulseAnim?.cancel()
+        recognizer.destroy()
+        tts.destroy()
+        handler.removeCallbacksAndMessages(null)
     }
 }

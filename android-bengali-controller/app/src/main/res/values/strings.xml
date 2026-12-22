@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">ভয়েস ফোন</string>
+    <string name="app_name">আলো</string>
 
     <!-- Splash -->
     <string name="splash_title">ভয়েস ফোন</string>
@@ -145,7 +145,16 @@
     <string name="unit_mb">MB</string>
     <string name="unit_gb">GB</string>
 
-    <!-- Aliases used in layouts -->
+    <!-- ALO voice screen -->
+    <string name="alo_welcome">আমি আলো। বলুন আলো বা আমাকে চাপুন।</string>
+    <string name="alo_greeting">বলুন, আমি কী করতে পারি?</string>
+
+    <!-- Onboarding -->
+    <string name="onboarding_next">পরবর্তী →</string>
+    <string name="onboarding_start">শুরু করুন</string>
+    <string name="onboarding_replay">আবার শুনুন</string>
+
+        <!-- Aliases used in layouts -->
     <string name="flashlight_toggle">টর্চ চালু/বন্ধ</string>
     <string name="contacts_add">নতুন পরিচিতি যোগ করুন</string>
     <string name="contacts_search_hint">নাম বা নম্বর খুঁজুন</string>

@@ -1,0 +1,209 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@drawable/bg_window_dark">
+
+    <!-- Header bar -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:padding="16dp"
+        android:paddingTop="40dp"
+        android:gravity="center_vertical">
+
+        <ImageButton
+            android:id="@+id/btnBack"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:background="@drawable/bg_glass_card"
+            android:src="@android:drawable/ic_media_previous"
+            android:tint="#FFFFFFFF"
+            android:padding="10dp"
+            android:contentDescription="back"/>
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="wrap_content"
+            android:text="আলো — সব অ্যাপ"
+            android:textSize="20sp"
+            android:textColor="#FFFFFFFF"
+            android:textStyle="bold"
+            android:layout_marginStart="12dp"/>
+    </LinearLayout>
+
+    <!-- Glass card grid -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
+
+        <GridLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:columnCount="3"
+            android:padding="8dp">
+
+            <LinearLayout android:id="@+id/cardFlashlight"
+                android:layout_width="0dp" android:layout_columnWeight="1"
+                android:layout_height="110dp" android:layout_margin="8dp"
+                android:background="@drawable/bg_glass_card" android:orientation="vertical"
+                android:gravity="center" android:padding="12dp"
+                android:clickable="true" android:focusable="true"
+                android:foreground="?attr/selectableItemBackgroundBorderless">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="🔦" android:textSize="34sp"/>
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="টর্চ" android:textSize="11sp" android:textColor="#FFFFFFFF"
+                    android:layout_marginTop="6dp"/>
+            </LinearLayout>
+
+            <LinearLayout android:id="@+id/cardContacts"
+                android:layout_width="0dp" android:layout_columnWeight="1"
+                android:layout_height="110dp" android:layout_margin="8dp"
+                android:background="@drawable/bg_glass_card" android:orientation="vertical"
+                android:gravity="center" android:padding="12dp"
+                android:clickable="true" android:focusable="true"
+                android:foreground="?attr/selectableItemBackgroundBorderless">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="📞" android:textSize="34sp"/>
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="পরিচিতি" android:textSize="11sp" android:textColor="#FFFFFFFF"
+                    android:layout_marginTop="6dp"/>
+            </LinearLayout>
+
+            <LinearLayout android:id="@+id/cardGallery"
+                android:layout_width="0dp" android:layout_columnWeight="1"
+                android:layout_height="110dp" android:layout_margin="8dp"
+                android:background="@drawable/bg_glass_card" android:orientation="vertical"
+                android:gravity="center" android:padding="12dp"
+                android:clickable="true" android:focusable="true"
+                android:foreground="?attr/selectableItemBackgroundBorderless">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="🖼️" android:textSize="34sp"/>
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="ছবি" android:textSize="11sp" android:textColor="#FFFFFFFF"
+                    android:layout_marginTop="6dp"/>
+            </LinearLayout>
+
+            <LinearLayout android:id="@+id/cardNotes"
+                android:layout_width="0dp" android:layout_columnWeight="1"
+                android:layout_height="110dp" android:layout_margin="8dp"
+                android:background="@drawable/bg_glass_card" android:orientation="vertical"
+                android:gravity="center" android:padding="12dp"
+                android:clickable="true" android:focusable="true"
+                android:foreground="?attr/selectableItemBackgroundBorderless">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="📝" android:textSize="34sp"/>
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="নোট" android:textSize="11sp" android:textColor="#FFFFFFFF"
+                    android:layout_marginTop="6dp"/>
+            </LinearLayout>
+
+            <LinearLayout android:id="@+id/cardCalculator"
+                android:layout_width="0dp" android:layout_columnWeight="1"
+                android:layout_height="110dp" android:layout_margin="8dp"
+                android:background="@drawable/bg_glass_card" android:orientation="vertical"
+                android:gravity="center" android:padding="12dp"
+                android:clickable="true" android:focusable="true"
+                android:foreground="?attr/selectableItemBackgroundBorderless">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="🧮" android:textSize="34sp"/>
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="হিসাব" android:textSize="11sp" android:textColor="#FFFFFFFF"
+                    android:layout_marginTop="6dp"/>
+            </LinearLayout>
+
+            <LinearLayout android:id="@+id/cardPhoneInfo"
+                android:layout_width="0dp" android:layout_columnWeight="1"
+                android:layout_height="110dp" android:layout_margin="8dp"
+                android:background="@drawable/bg_glass_card" android:orientation="vertical"
+                android:gravity="center" android:padding="12dp"
+                android:clickable="true" android:focusable="true"
+                android:foreground="?attr/selectableItemBackgroundBorderless">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="📱" android:textSize="34sp"/>
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="ফোন তথ্য" android:textSize="11sp" android:textColor="#FFFFFFFF"
+                    android:layout_marginTop="6dp"/>
+            </LinearLayout>
+
+            <LinearLayout android:id="@+id/cardControls"
+                android:layout_width="0dp" android:layout_columnWeight="1"
+                android:layout_height="110dp" android:layout_margin="8dp"
+                android:background="@drawable/bg_glass_card" android:orientation="vertical"
+                android:gravity="center" android:padding="12dp"
+                android:clickable="true" android:focusable="true"
+                android:foreground="?attr/selectableItemBackgroundBorderless">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="⚙️" android:textSize="34sp"/>
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="সেটিংস" android:textSize="11sp" android:textColor="#FFFFFFFF"
+                    android:layout_marginTop="6dp"/>
+            </LinearLayout>
+
+            <LinearLayout android:id="@+id/cardFiles"
+                android:layout_width="0dp" android:layout_columnWeight="1"
+                android:layout_height="110dp" android:layout_margin="8dp"
+                android:background="@drawable/bg_glass_card" android:orientation="vertical"
+                android:gravity="center" android:padding="12dp"
+                android:clickable="true" android:focusable="true"
+                android:foreground="?attr/selectableItemBackgroundBorderless">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="📁" android:textSize="34sp"/>
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="ফাইল" android:textSize="11sp" android:textColor="#FFFFFFFF"
+                    android:layout_marginTop="6dp"/>
+            </LinearLayout>
+
+            <LinearLayout android:id="@+id/cardBrowser"
+                android:layout_width="0dp" android:layout_columnWeight="1"
+                android:layout_height="110dp" android:layout_margin="8dp"
+                android:background="@drawable/bg_glass_card" android:orientation="vertical"
+                android:gravity="center" android:padding="12dp"
+                android:clickable="true" android:focusable="true"
+                android:foreground="?attr/selectableItemBackgroundBorderless">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="🌐" android:textSize="34sp"/>
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="ব্রাউজার" android:textSize="11sp" android:textColor="#FFFFFFFF"
+                    android:layout_marginTop="6dp"/>
+            </LinearLayout>
+
+        </GridLayout>
+    </ScrollView>
+
+    <!-- Bottom voice bar -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="64dp"
+        android:background="#33000000"
+        android:orientation="horizontal"
+        android:padding="10dp"
+        android:gravity="center_vertical">
+
+        <ImageButton
+            android:id="@+id/btnMic"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:background="@drawable/bg_mic_button"
+            android:src="@android:drawable/ic_btn_speak_now"
+            android:tint="#FFFFFFFF"
+            android:padding="8dp"
+            android:contentDescription="mic"/>
+
+        <TextView
+            android:id="@+id/tvStatus"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="মাইকে চাপুন"
+            android:textColor="#B3FFFFFF"
+            android:textSize="13sp"
+            android:layout_marginStart="12dp"/>
+    </LinearLayout>
+
+</LinearLayout>

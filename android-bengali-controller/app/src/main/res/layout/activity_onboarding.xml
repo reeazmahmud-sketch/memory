@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center_horizontal"
+    android:background="@drawable/bg_window_dark">
+
+    <!-- Step dots -->
+    <LinearLayout
+        android:id="@+id/dotsLayout"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginTop="52dp"
+        android:gravity="center"/>
+
+    <!-- Big emoji for visual context (illiterate-friendly) -->
+    <TextView
+        android:id="@+id/tvEmoji"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="🌟"
+        android:textSize="90sp"
+        android:layout_marginTop="40dp"
+        android:gravity="center"/>
+
+    <!-- Hint label — Bengali short label for the step -->
+    <TextView
+        android:id="@+id/tvHint"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text=""
+        android:textSize="18sp"
+        android:textColor="#B3FFFFFF"
+        android:letterSpacing="0.1"
+        android:layout_marginTop="16dp"/>
+
+    <!-- Spacer -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"/>
+
+    <!-- Replay button -->
+    <LinearLayout
+        android:id="@+id/btnReplay"
+        android:layout_width="140dp"
+        android:layout_height="44dp"
+        android:background="@drawable/bg_glass_card"
+        android:orientation="horizontal"
+        android:gravity="center"
+        android:clickable="true"
+        android:focusable="true"
+        android:foreground="?attr/selectableItemBackgroundBorderless"
+        android:layout_marginBottom="12dp">
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="🔊  আবার শুনুন"
+            android:textSize="13sp"
+            android:textColor="#FFFFFFFF"/>
+    </LinearLayout>
+
+    <!-- Next / Start button -->
+    <LinearLayout
+        android:id="@+id/btnNext"
+        android:layout_width="220dp"
+        android:layout_height="58dp"
+        android:background="@drawable/bg_glass_card"
+        android:orientation="horizontal"
+        android:gravity="center"
+        android:clickable="true"
+        android:focusable="true"
+        android:foreground="?attr/selectableItemBackgroundBorderless"
+        android:layout_marginBottom="52dp">
+        <TextView
+            android:id="@+id/tvNextLabel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="পরবর্তী →"
+            android:textSize="17sp"
+            android:textColor="#FFFFFFFF"
+            android:textStyle="bold"/>
+    </LinearLayout>
+
+</LinearLayout>

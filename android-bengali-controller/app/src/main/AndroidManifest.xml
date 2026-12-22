@@ -47,6 +47,14 @@
     <!-- File provider -->
     <uses-permission android:name="android.permission.READ_MEDIA_VIDEO" />
 
+
+    <!-- Voice recognition -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+
+    <!-- ALO floating bubble -->
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+
     <application
         android:allowBackup="true"
         android:icon="@mipmap/ic_launcher"
@@ -59,14 +67,20 @@
         <activity
             android:name=".SplashActivity"
             android:exported="true"
-            android:theme="@style/Theme.BengaliPhoneController.Splash">
+            android:theme="@style/Theme.AloApp.Splash">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".MainActivity" android:exported="false" />
+        <activity android:name=".MainActivity" android:exported="false"
+            android:theme="@style/Theme.AloApp" />
+        <activity android:name=".OnboardingActivity" android:exported="false"
+            android:theme="@style/Theme.AloApp" />
+        <activity android:name=".ManualModeActivity" android:exported="false"
+            android:theme="@style/Theme.AloApp" />
+        <service android:name=".AloFloatingService" android:exported="false" />
         <activity android:name=".FlashlightActivity" android:exported="false" />
         <activity android:name=".ContactsActivity" android:exported="false" />
         <activity android:name=".AddContactActivity" android:exported="false" />
