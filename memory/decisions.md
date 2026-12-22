@@ -53,3 +53,15 @@ things are built the way they are.
 **Decision**: Claude cannot stop until all changes are committed and pushed.
 **Reason**: Container is ephemeral; any uncommitted work is lost on teardown.
 **Implementation**: `/root/.claude/stop-hook-git-check.sh` exits 2 on dirty state.
+
+---
+
+## 2026-12-22 — No dates or numbers in filenames or folder names
+
+**Decision**: Filenames and folder names are descriptive only. No dates, timestamps, version numbers, or numeric prefixes.
+**Reason (dates)**: Dates in filenames become stale and break references. Dates belong in the file header only.
+**Reason (numbers)**: Numbers like "08-AGENTS" are the user's personal workspace reference labels — they never appear in actual folder names. Numbers become meaningless when structure changes; descriptive names survive.
+**Wrong**: `android-build-fixer-2026-12-22.md`, `08-agents/`, `03-memory/`
+**Correct**: `android-build-fixer.md`, `agents/`, `memory/`
+**Reported by**: User — 2026-12-22
+**Rule enforced in**: CLAUDE.md, memory/FACTS.md
