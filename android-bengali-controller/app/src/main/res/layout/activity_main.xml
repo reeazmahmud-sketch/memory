@@ -88,7 +88,7 @@
         android:clickable="true"
         android:focusable="true"
         android:foreground="?attr/selectableItemBackgroundBorderless"
-        android:layout_marginBottom="40dp"
+        android:layout_marginBottom="52dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
@@ -99,5 +99,15 @@
             android:textSize="15sp"
             android:textColor="#1C1C1E"/>
     </LinearLayout>
+
+    <!-- Siri-style ambient light bar -->
+    <com.bengali.phonecontroller.AloAmbientLight
+        android:id="@+id/ambientLight"
+        android:layout_width="0dp"
+        android:layout_height="8dp"
+        android:elevation="16dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

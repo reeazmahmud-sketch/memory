@@ -4,7 +4,10 @@ import android.Manifest
 import android.animation.AnimatorSet
 import android.animation.ObjectAnimator
 import android.animation.ValueAnimator
+import android.content.BroadcastReceiver
+import android.content.Context
 import android.content.Intent
+import android.content.IntentFilter
 import android.content.pm.PackageManager
 import android.os.Bundle
 import android.os.Handler
@@ -32,15 +35,23 @@ class MainActivity : AppCompatActivity() {
     private lateinit var tvStatus: TextView
     private lateinit var tvTranscript: TextView
     private lateinit var btnAllApps: LinearLayout
+    private lateinit var ambientLight: AloAmbientLight
 
     private var state = AloState.IDLE
     private var pulseAnim: AnimatorSet? = null
     private val handler = Handler(Looper.getMainLooper())
     private var pendingCallName: String? = null
     private var pendingSmsName: String? = null
-
-    // How many times in a row we failed to understand — used to give progressively helpful hints
     private var missCount = 0
+
+    private val wakeReceiver = object : BroadcastReceiver() {
+        override fun onReceive(ctx: Context?, intent: Intent?) {
+            if (state == AloState.IDLE || state == AloState.WAKE_LISTEN) {
+                recognizer?.stopListening()
+                activateAlo()
+            }
+        }
+    }
 
     companion object {
         private val PERMISSIONS = arrayOf(
@@ -53,11 +64,11 @@ class MainActivity : AppCompatActivity() {
         )
         private const val REQ_PERMS = 200
 
-        // What ALO can do — spoken aloud when user asks for help
         private const val HELP_SCRIPT = """আলো যা করতে পারে:
 টর্চ জ্বালান বা নেভান — বলুন "টর্চ চালু" বা "আলো দাও"।
 ফোন করুন — বলুন "রহিমকে ফোন করো"।
 বার্তা পাঠান — বলুন "করিমকে এসএমএস দাও"।
+ইমেইল খুলুন — বলুন "ইমেইল খোলো"।
 ছবি দেখুন — বলুন "ছবি দেখাও"।
 পরিচিতি খুলুন — বলুন "ফোন নম্বর দেখাও"।
 হিসাব করুন — বলুন "ক্যালকুলেটর"।
@@ -70,7 +81,6 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
 
-        // Show onboarding on first launch
         if (!OnboardingActivity.hasCompletedOnboarding(this)) {
             startActivity(Intent(this, OnboardingActivity::class.java))
             finish()
@@ -82,9 +92,9 @@ class MainActivity : AppCompatActivity() {
         tvStatus = findViewById(R.id.tvStatus)
         tvTranscript = findViewById(R.id.tvTranscript)
         btnAllApps = findViewById(R.id.btnAllApps)
+        ambientLight = findViewById(R.id.ambientLight)
 
         tts = TTSManager(this)
-
         orbView.setOnClickListener { onOrbTapped() }
         btnAllApps.setOnClickListener {
             startActivity(Intent(this, ManualModeActivity::class.java))
@@ -95,10 +105,28 @@ class MainActivity : AppCompatActivity() {
         startIdlePulse()
 
         handler.postDelayed({
-            tts.speak(getString(R.string.alo_welcome)) {
-                startWakeListen()
-            }
+            tts.speak(getString(R.string.alo_welcome)) { startWakeListen() }
         }, 700)
+    }
+
+    // ── Wake broadcast receiver ───────────────────────────────────────────
+
+    override fun onResume() {
+        super.onResume()
+        stopService(Intent(this, AloWakeWordService::class.java))
+        val filter = IntentFilter(AloWakeWordService.ACTION_WAKE_DETECTED)
+        registerReceiver(wakeReceiver, filter, RECEIVER_NOT_EXPORTED)
+        if (!isFinishing) handler.postDelayed({ startWakeListen() }, 600)
+    }
+
+    override fun onPause() {
+        super.onPause()
+        try { unregisterReceiver(wakeReceiver) } catch (_: Exception) {}
+        try { recognizer?.stopListening() } catch (_: Exception) {}
+        if (AloPrefs.isWakeWordEnabled(this)) {
+            ContextCompat.startForegroundService(this,
+                Intent(this, AloWakeWordService::class.java))
+        }
     }
 
     // ── Speech recognizer ─────────────────────────────────────────────────
@@ -120,10 +148,7 @@ class MainActivity : AppCompatActivity() {
                     ?.firstOrNull() ?: run { restart(); return }
                 onSpeechResult(text)
             }
-            override fun onError(error: Int) {
-                // ERROR_NO_MATCH or ERROR_SPEECH_TIMEOUT — restart silently
-                restart()
-            }
+            override fun onError(error: Int) { restart() }
             override fun onReadyForSpeech(params: Bundle?) {}
             override fun onBeginningOfSpeech() {}
             override fun onRmsChanged(rmsdB: Float) {}
@@ -134,12 +159,15 @@ class MainActivity : AppCompatActivity() {
         })
     }
 
-    private fun listenFor(language: String = "bn-IN") {
+    private fun listenFor(language: String = "bn-IN", maxTimeoutMs: Long = 0L) {
         val intent = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {
             putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
             putExtra(RecognizerIntent.EXTRA_LANGUAGE, language)
             putExtra(RecognizerIntent.EXTRA_LANGUAGE_PREFERENCE, language)
             putExtra(RecognizerIntent.EXTRA_ONLY_RETURN_LANGUAGE_PREFERENCE, false)
+            if (maxTimeoutMs > 0) {
+                putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_MAXIMUM_LENGTH_MILLIS, maxTimeoutMs)
+            }
         }
         try { recognizer?.startListening(intent) } catch (_: Exception) { restart() }
     }
@@ -152,7 +180,7 @@ class MainActivity : AppCompatActivity() {
 
     private fun startCommandListen() {
         setState(AloState.ACTIVE_LISTEN)
-        listenFor("bn-IN")
+        listenFor("bn-IN", AloPrefs.getVoiceTimeoutMs(this))
     }
 
     private fun restart() {
@@ -172,7 +200,6 @@ class MainActivity : AppCompatActivity() {
             }
             AloState.ACTIVE_LISTEN -> {
                 tvTranscript.text = text
-                // If still in a pending conversation step, handle that first
                 handlePendingConversation(text) ?: processCommand(text)
             }
             else -> restart()
@@ -193,19 +220,18 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    // ── Pending conversation (call confirm / SMS body) ────────────────────
+    // ── Pending conversation ──────────────────────────────────────────────
 
-    /**
-     * Returns true if the text was consumed by a pending multi-step flow.
-     */
     private fun handlePendingConversation(text: String): Boolean? {
         val lower = text.lowercase()
 
         pendingCallName?.let { name ->
             pendingCallName = null
-            if (lower.contains("হ্যাঁ") || lower.contains("করো") || lower.contains("yes") || lower.contains("ঠিক")) {
+            if (lower.contains("হ্যাঁ") || lower.contains("করো") ||
+                lower.contains("yes") || lower.contains("ঠিক")) {
                 val number = ContactsHelper.findNumberByName(this, name)
-                if (number != null && ContextCompat.checkSelfPermission(this, Manifest.permission.CALL_PHONE) == PackageManager.PERMISSION_GRANTED) {
+                if (number != null && ContextCompat.checkSelfPermission(this,
+                        Manifest.permission.CALL_PHONE) == PackageManager.PERMISSION_GRANTED) {
                     say("$name কে ফোন করছি") {
                         startActivity(Intent(Intent.ACTION_CALL, android.net.Uri.parse("tel:$number")))
                         handler.postDelayed({ startWakeListen() }, 400)
@@ -224,7 +250,8 @@ class MainActivity : AppCompatActivity() {
             val number = ContactsHelper.findNumberByName(this, name)
             if (number != null) {
                 try {
-                    android.telephony.SmsManager.getDefault().sendTextMessage(number, null, text, null, null)
+                    android.telephony.SmsManager.getDefault()
+                        .sendTextMessage(number, null, text, null, null)
                     say("$name কে বার্তা পাঠানো হয়েছে")
                 } catch (_: Exception) {
                     say("দুঃখিত, বার্তা পাঠানো যায়নি। আবার চেষ্টা করুন।")
@@ -244,9 +271,9 @@ class MainActivity : AppCompatActivity() {
         setState(AloState.PROCESSING)
         val lower = text.lowercase()
 
-        // Help command — spoken aloud so illiterate user learns by listening
-        if (lower.contains("সাহায্য") || lower.contains("কী করতে") || lower.contains("কি করতে") ||
-            lower.contains("কী বলবো") || lower.contains("কি বলবো") || lower.contains("help") ||
+        if (lower.contains("সাহায্য") || lower.contains("কী করতে") ||
+            lower.contains("কি করতে") || lower.contains("কী বলবো") ||
+            lower.contains("কি বলবো") || lower.contains("help") ||
             lower.contains("কী কী") || lower.contains("কি কি")) {
             say(HELP_SCRIPT)
             missCount = 0
@@ -279,11 +306,41 @@ class MainActivity : AppCompatActivity() {
             is VoiceCommand.OpenBrowser -> {
                 say("ব্রাউজার খুলছি") {
                     try {
-                        startActivity(Intent(Intent.ACTION_VIEW, android.net.Uri.parse("https://www.google.com")))
+                        startActivity(Intent(Intent.ACTION_VIEW,
+                            android.net.Uri.parse("https://www.google.com")))
+                    } catch (_: Exception) { say("ব্রাউজার খোলা যায়নি") }
+                    handler.postDelayed({ startWakeListen() }, 400)
+                }
+            }
+            is VoiceCommand.OpenEmail -> {
+                say("ইমেইল খুলছি") {
+                    try {
+                        val ei = Intent(Intent.ACTION_MAIN).apply {
+                            addCategory(Intent.CATEGORY_APP_EMAIL)
+                            flags = Intent.FLAG_ACTIVITY_NEW_TASK
+                        }
+                        startActivity(ei)
                     } catch (_: Exception) {
-                        say("ব্রাউজার খোলা যায়নি")
+                        try {
+                            startActivity(Intent(Intent.ACTION_VIEW,
+                                android.net.Uri.parse("mailto:")))
+                        } catch (_: Exception) { say("ইমেইল অ্যাপ পাওয়া যায়নি") }
                     }
                     handler.postDelayed({ startWakeListen() }, 400)
+                }
+            }
+            is VoiceCommand.SendEmail -> {
+                val recipient = cmd.recipient.trim()
+                if (recipient.isBlank()) {
+                    say("কাকে ইমেইল করবো?") { startCommandListen() }
+                } else {
+                    say("$recipient কে ইমেইল পাঠাচ্ছি") {
+                        try {
+                            startActivity(Intent(Intent.ACTION_SENDTO,
+                                android.net.Uri.parse("mailto:$recipient")))
+                        } catch (_: Exception) { say("ইমেইল পাঠানো যায়নি") }
+                        handler.postDelayed({ startWakeListen() }, 400)
+                    }
                 }
             }
             is VoiceCommand.CallPerson -> {
@@ -300,7 +357,6 @@ class MainActivity : AppCompatActivity() {
                     } else {
                         say("$name এর নম্বর পরিচিতিতে নেই। পরিচিতি খুলবো?") {
                             pendingCallName = null
-                            // Open contacts so they can add the number
                             startActivity(Intent(this, ContactsActivity::class.java))
                             handler.postDelayed({ startWakeListen() }, 400)
                         }
@@ -320,7 +376,8 @@ class MainActivity : AppCompatActivity() {
             }
             is VoiceCommand.SaveContact -> {
                 say("নতুন পরিচিতি যোগ করছি") {
-                    startActivity(Intent(this, AddContactActivity::class.java).putExtra("voice_mode", true))
+                    startActivity(Intent(this, AddContactActivity::class.java)
+                        .putExtra("voice_mode", true))
                     handler.postDelayed({ startWakeListen() }, 400)
                 }
             }
@@ -347,7 +404,6 @@ class MainActivity : AppCompatActivity() {
             }
             else -> {
                 missCount++
-                // After 2 misses, give a contextual hint; after 4, speak the help script
                 val notUnderstood = when {
                     missCount >= 4 -> { missCount = 0; HELP_SCRIPT }
                     missCount >= 2 -> "বুঝতে পারিনি। বলুন 'টর্চ চালু', 'ফোন করো', বা 'সাহায্য' বলুন সব কমান্ড শুনতে।"
@@ -386,6 +442,13 @@ class MainActivity : AppCompatActivity() {
                 AloState.PROCESSING -> "বুঝছি…"
                 AloState.SPEAKING -> "আলো বলছে…"
             }
+            ambientLight.setState(when (s) {
+                AloState.IDLE -> AloAmbientLight.State.IDLE
+                AloState.WAKE_LISTEN -> AloAmbientLight.State.WAKE
+                AloState.ACTIVE_LISTEN -> AloAmbientLight.State.LISTENING
+                AloState.PROCESSING -> AloAmbientLight.State.PROCESSING
+                AloState.SPEAKING -> AloAmbientLight.State.SPEAKING
+            })
             when (s) {
                 AloState.IDLE, AloState.WAKE_LISTEN -> startIdlePulse()
                 AloState.ACTIVE_LISTEN -> startFastPulse()
@@ -449,16 +512,6 @@ class MainActivity : AppCompatActivity() {
     }
 
     // ── Lifecycle ─────────────────────────────────────────────────────────
-
-    override fun onPause() {
-        super.onPause()
-        try { recognizer?.stopListening() } catch (_: Exception) {}
-    }
-
-    override fun onResume() {
-        super.onResume()
-        if (!isFinishing) handler.postDelayed({ startWakeListen() }, 600)
-    }
 
     override fun onDestroy() {
         super.onDestroy()

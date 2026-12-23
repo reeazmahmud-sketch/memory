@@ -49,6 +49,10 @@ object VoiceCommandProcessor {
         object OpenBrowser : VoiceCommand()
         object OpenSettings : VoiceCommand()
 
+        // Email
+        object OpenEmail : VoiceCommand()
+        data class SendEmail(val recipient: String) : VoiceCommand()
+
         // Yes / No
         object Yes : VoiceCommand()
         object No : VoiceCommand()
@@ -156,6 +160,14 @@ object VoiceCommandProcessor {
     private val SETTINGS = setOf(
         "সেটিংস খোলো", "সেটিংস", "নিয়ন্ত্রণ", "নিয়ন্ত্রণ কেন্দ্র"
     )
+    private val EMAIL_OPEN = setOf(
+        "ইমেইল খোলো", "ইমেইল দেখাও", "মেইল খোলো", "জিমেইল খোলো",
+        "ইমেইল চেক করো", "আমার মেইল", "ইমেইল"
+    )
+    private val EMAIL_SEND_TRIGGERS = setOf(
+        "ইমেইল পাঠাও", "মেইল পাঠাও", "ইমেইল করো", "মেইল করো",
+        "ইমেইল দাও", "ইমেইল লিখো"
+    )
     private val YES_WORDS = setOf(
         "হ্যাঁ", "হা", "ঠিক আছে", "করো", "হ্যা", "আচ্ছা", "জী হ্যাঁ", "জি"
     )
@@ -224,6 +236,15 @@ object VoiceCommandProcessor {
         if (FILE_MANAGER.any { text.contains(it) }) return VoiceCommand.OpenFileManager
         if (BROWSER.any { text.contains(it) }) return VoiceCommand.OpenBrowser
         if (SETTINGS.any { text.contains(it) }) return VoiceCommand.OpenSettings
+
+        // Email
+        for (trigger in EMAIL_SEND_TRIGGERS) {
+            if (text.contains(trigger)) {
+                val name = extractNameAfterTrigger(text, trigger)
+                return VoiceCommand.SendEmail(name)
+            }
+        }
+        if (EMAIL_OPEN.any { text.contains(it) }) return VoiceCommand.OpenEmail
 
         return VoiceCommand.Unknown(rawText)
     }

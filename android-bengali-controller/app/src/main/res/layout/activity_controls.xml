@@ -20,6 +20,64 @@
             android:textColor="@color/text_primary"
             android:layout_marginBottom="20dp" />
 
+        <!-- Wake word card -->
+        <androidx.cardview.widget.CardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            app:cardCornerRadius="12dp"
+            app:cardElevation="4dp"
+            xmlns:app="http://schemas.android.com/apk/res-auto">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="72dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal" android:padding="16dp">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="🎤  " android:textSize="28sp" />
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:orientation="vertical">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="ওয়েক ওয়ার্ড"
+                        android:textSize="18sp" android:textColor="@color/text_primary" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="'আলো' বলে সক্রিয় করুন"
+                        android:textSize="12sp" android:textColor="@color/text_secondary" />
+                </LinearLayout>
+                <Switch android:id="@+id/switchWakeWord"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:scaleX="1.3" android:scaleY="1.3" />
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+
+        <!-- Voice timeout card -->
+        <androidx.cardview.widget.CardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            app:cardCornerRadius="12dp"
+            app:cardElevation="4dp"
+            xmlns:app="http://schemas.android.com/apk/res-auto">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:padding="16dp">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="horizontal" android:gravity="center_vertical">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="⏱  " android:textSize="28sp" />
+                    <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="কথার সময়সীমা"
+                        android:textSize="18sp" android:textColor="@color/text_primary" />
+                    <TextView android:id="@+id/tvTimeoutLabel"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="10s"
+                        android:textSize="16sp" android:textColor="@color/text_primary" />
+                </LinearLayout>
+                <SeekBar android:id="@+id/seekVoiceTimeout"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:max="25" android:progress="5"
+                    android:layout_marginTop="8dp" />
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+
         <!-- WiFi card -->
         <androidx.cardview.widget.CardView
             android:layout_width="match_parent"

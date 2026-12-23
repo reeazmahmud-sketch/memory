@@ -16,8 +16,11 @@ class ControlsActivity : BaseVoiceActivity() {
     private lateinit var statusText: TextView
     private lateinit var seekBrightness: SeekBar
     private lateinit var seekVolume: SeekBar
+    private lateinit var seekVoiceTimeout: SeekBar
+    private lateinit var tvTimeoutLabel: TextView
     private lateinit var switchWifi: Switch
     private lateinit var switchBt: Switch
+    private lateinit var switchWakeWord: Switch
 
     private val audioManager by lazy { getSystemService(Context.AUDIO_SERVICE) as AudioManager }
 
@@ -29,10 +32,34 @@ class ControlsActivity : BaseVoiceActivity() {
         statusText = findViewById(R.id.tvStatus)
         seekBrightness = findViewById(R.id.seekBrightness)
         seekVolume = findViewById(R.id.seekVolume)
+        seekVoiceTimeout = findViewById(R.id.seekVoiceTimeout)
+        tvTimeoutLabel = findViewById(R.id.tvTimeoutLabel)
         switchWifi = findViewById(R.id.switchWifi)
         switchBt = findViewById(R.id.switchBluetooth)
+        switchWakeWord = findViewById(R.id.switchWakeWord)
 
         setupMicButton(micBtn, statusText)
+
+        switchWakeWord.isChecked = AloPrefs.isWakeWordEnabled(this)
+        switchWakeWord.setOnCheckedChangeListener { _, checked ->
+            AloPrefs.setWakeWordEnabled(this, checked)
+            tts.speak(if (checked) "ওয়েক ওয়ার্ড চালু" else "ওয়েক ওয়ার্ড বন্ধ")
+        }
+
+        val savedTimeout = AloPrefs.getVoiceTimeoutMs(this)
+        val seekProgress = ((savedTimeout / 1000L) - 5).coerceIn(0, 25).toInt()
+        seekVoiceTimeout.progress = seekProgress
+        tvTimeoutLabel.text = "${savedTimeout / 1000}s"
+
+        seekVoiceTimeout.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
+            override fun onProgressChanged(sb: SeekBar?, progress: Int, fromUser: Boolean) {
+                val secs = progress + 5
+                tvTimeoutLabel.text = "${secs}s"
+                if (fromUser) AloPrefs.setVoiceTimeoutMs(this@ControlsActivity, secs * 1000L)
+            }
+            override fun onStartTrackingTouch(sb: SeekBar?) {}
+            override fun onStopTrackingTouch(sb: SeekBar?) {}
+        })
 
         switchWifi.setOnCheckedChangeListener { _, _ -> openWifiSettings() }
         switchBt.setOnCheckedChangeListener { _, _ -> toggleBluetooth() }

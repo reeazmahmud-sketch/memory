@@ -51,9 +51,11 @@
     <!-- Voice recognition -->
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
 
-    <!-- ALO floating bubble -->
+    <!-- ALO floating bubble and wake word service -->
     <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
     <application
         android:allowBackup="true"
@@ -81,6 +83,9 @@
         <activity android:name=".ManualModeActivity" android:exported="false"
             android:theme="@style/Theme.AloApp" />
         <service android:name=".AloFloatingService" android:exported="false" />
+        <service android:name=".AloWakeWordService"
+            android:exported="false"
+            android:foregroundServiceType="microphone" />
         <activity android:name=".FlashlightActivity" android:exported="false" />
         <activity android:name=".ContactsActivity" android:exported="false" />
         <activity android:name=".AddContactActivity" android:exported="false" />
