@@ -9,19 +9,24 @@ import android.speech.RecognizerIntent.*
 class AloWakeWordService : Service() {
 
     companion object {
-        const val ACTION_WAKE_DETECTED = "com.bengali.phonecontroller.WAKE_DETECTED"
-        private const val CHANNEL_ID = "alo_wake_channel"
-        private const val NOTIF_ID = 1001
+        const val ACTION_WAKE_DETECTED  = "com.bengali.phonecontroller.WAKE_DETECTED"
+        const val ACTION_DEGRADED_MODE  = "com.bengali.phonecontroller.DEGRADED_MODE"
+        private const val CHANNEL_ID    = "alo_wake_channel"
+        private const val NOTIF_ID      = 1001
     }
 
     private var recognizer: SpeechRecognizer? = null
     private val handler = Handler(Looper.getMainLooper())
     private var active = false
+    private var degraded = false   // true = tap-only, wake word off
 
     override fun onCreate() {
         super.onCreate()
+        AloLogger.init(this)
+        AloCrashGuard.installCrashCatcher(Thread.getDefaultUncaughtExceptionHandler())
         createNotificationChannel()
         startForeground(NOTIF_ID, buildNotification())
+        AloLogger.log("SERVICE", "onCreate — service starting")
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
@@ -37,12 +42,19 @@ class AloWakeWordService : Service() {
         handler.removeCallbacksAndMessages(null)
         recognizer?.destroy()
         recognizer = null
+        AloLogger.log("SERVICE", "onDestroy")
         super.onDestroy()
     }
 
     private fun startListening() {
-        if (!active) return
-        if (!SpeechRecognizer.isRecognitionAvailable(this)) { stopSelf(); return }
+        if (!active || degraded) return
+
+        if (!SpeechRecognizer.isRecognitionAvailable(this)) {
+            AloLogger.log("SERVICE", "SpeechRecognizer unavailable — retrying in 30 s", "WARN")
+            handler.postDelayed({ startListening() }, 30_000)
+            return
+        }
+
         try {
             recognizer?.destroy()
             recognizer = SpeechRecognizer.createSpeechRecognizer(this)
@@ -54,8 +66,9 @@ class AloWakeWordService : Service() {
                 putExtra(EXTRA_ONLY_RETURN_LANGUAGE_PREFERENCE, false)
             }
             recognizer?.startListening(intent)
-        } catch (_: Exception) {
-            if (active) handler.postDelayed({ startListening() }, 2000)
+        } catch (e: Exception) {
+            AloLogger.logException("SERVICE", e)
+            if (active && !degraded) handler.postDelayed({ startListening() }, 2_000)
         }
     }
 
@@ -65,11 +78,19 @@ class AloWakeWordService : Service() {
                 ?.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION)
                 ?.firstOrNull() ?: ""
             if (isWakeWord(text.lowercase())) sendWakeBroadcast()
-            if (active) handler.postDelayed({ startListening() }, 500)
+            if (active && !degraded) handler.postDelayed({ startListening() }, 500)
         }
+
         override fun onError(error: Int) {
-            if (active) handler.postDelayed({ startListening() }, 1000)
+            val delay = AloCrashGuard.handleSpeechError(error, this@AloWakeWordService)
+            if (delay >= 0 && active && !degraded) {
+                handler.postDelayed({ startListening() }, delay)
+            } else if (delay < 0) {
+                // Fatal — AloCrashGuard already broadcast degraded mode
+                degraded = true
+            }
         }
+
         override fun onReadyForSpeech(params: Bundle?) {}
         override fun onBeginningOfSpeech() {}
         override fun onRmsChanged(rmsdB: Float) {}
@@ -95,7 +116,7 @@ class AloWakeWordService : Service() {
         return Notification.Builder(this, CHANNEL_ID)
             .setSmallIcon(R.mipmap.ic_launcher)
             .setContentTitle("আলো")
-            .setContentText("ওয়েক ওয়ার্ড শুনছে…")
+            .setContentText(if (degraded) "সীমিত মোড" else "ওয়েক ওয়ার্ড শুনছে…")
             .setOngoing(true)
             .setContentIntent(pi)
             .build()
