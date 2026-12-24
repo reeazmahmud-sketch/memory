@@ -44,6 +44,12 @@ class MainActivity : AppCompatActivity() {
     private var pendingSmsName: String? = null
     private var missCount = 0
 
+    private val degradedReceiver = object : BroadcastReceiver() {
+        override fun onReceive(ctx: Context?, intent: Intent?) {
+            handler.post { tvStatus.text = "সীমিত মোড — বোতাম চাপুন" }
+        }
+    }
+
     private val wakeReceiver = object : BroadcastReceiver() {
         override fun onReceive(ctx: Context?, intent: Intent?) {
             if (state == AloState.IDLE || state == AloState.WAKE_LISTEN) {
@@ -80,6 +86,7 @@ class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
+        AloLogger.init(this)
 
         if (!OnboardingActivity.hasCompletedOnboarding(this)) {
             startActivity(Intent(this, OnboardingActivity::class.java))
@@ -116,12 +123,14 @@ class MainActivity : AppCompatActivity() {
         stopService(Intent(this, AloWakeWordService::class.java))
         val filter = IntentFilter(AloWakeWordService.ACTION_WAKE_DETECTED)
         registerReceiver(wakeReceiver, filter, RECEIVER_NOT_EXPORTED)
+        registerReceiver(degradedReceiver, IntentFilter(AloWakeWordService.ACTION_DEGRADED_MODE), RECEIVER_NOT_EXPORTED)
         if (!isFinishing) handler.postDelayed({ startWakeListen() }, 600)
     }
 
     override fun onPause() {
         super.onPause()
         try { unregisterReceiver(wakeReceiver) } catch (_: Exception) {}
+        try { unregisterReceiver(degradedReceiver) } catch (_: Exception) {}
         try { recognizer?.stopListening() } catch (_: Exception) {}
         if (AloPrefs.isWakeWordEnabled(this)) {
             ContextCompat.startForegroundService(this,
@@ -148,7 +157,7 @@ class MainActivity : AppCompatActivity() {
                     ?.firstOrNull() ?: run { restart(); return }
                 onSpeechResult(text)
             }
-            override fun onError(error: Int) { restart() }
+            override fun onError(error: Int) { AloLogger.logSpeechError(error); restart() }
             override fun onReadyForSpeech(params: Bundle?) {}
             override fun onBeginningOfSpeech() {}
             override fun onRmsChanged(rmsdB: Float) {}
@@ -381,6 +390,21 @@ class MainActivity : AppCompatActivity() {
                     handler.postDelayed({ startWakeListen() }, 400)
                 }
             }
+            is VoiceCommand.StorageStatus -> {
+                val stat = android.os.StatFs(android.os.Environment.getDataDirectory().path)
+                val availMB = stat.availableBytes / (1024 * 1024)
+                say("ফোনে ${availMB}MB জায়গা খালি আছে")
+                missCount = 0
+            }
+            is VoiceCommand.GoHome -> restart()
+            is VoiceCommand.GoBack -> restart()
+            is VoiceCommand.SaveNote -> {
+                say("কী লিখতে চান?") {
+                    startActivity(Intent(this, NotesActivity::class.java)
+                        .putExtra("voice_mode", true))
+                    handler.postDelayed({ startWakeListen() }, 400)
+                }
+            }
             is VoiceCommand.BatteryStatus -> {
                 val pct = BatteryHelper.getLevel(this)
                 say("ব্যাটারি $pct শতাংশ")
@@ -395,12 +419,18 @@ class MainActivity : AppCompatActivity() {
             }
             is VoiceCommand.WifiOff -> launch(ControlsActivity::class.java, "নেটওয়ার্ক সেটিংস খুলছি")
             is VoiceCommand.BluetoothOn -> {
-                try { android.bluetooth.BluetoothAdapter.getDefaultAdapter()?.enable() } catch (_: Exception) {}
-                say("ব্লুটুথ চালু হচ্ছে")
+                say("ব্লুটুথ সেটিংস খুলছি") {
+                    try { startActivity(Intent(android.provider.Settings.ACTION_BLUETOOTH_SETTINGS)) }
+                    catch (_: Exception) { launch(ControlsActivity::class.java, "") }
+                    handler.postDelayed({ startWakeListen() }, 400)
+                }
             }
             is VoiceCommand.BluetoothOff -> {
-                try { android.bluetooth.BluetoothAdapter.getDefaultAdapter()?.disable() } catch (_: Exception) {}
-                say("ব্লুটুথ বন্ধ হচ্ছে")
+                say("ব্লুটুথ সেটিংস খুলছি") {
+                    try { startActivity(Intent(android.provider.Settings.ACTION_BLUETOOTH_SETTINGS)) }
+                    catch (_: Exception) { launch(ControlsActivity::class.java, "") }
+                    handler.postDelayed({ startWakeListen() }, 400)
+                }
             }
             else -> {
                 missCount++

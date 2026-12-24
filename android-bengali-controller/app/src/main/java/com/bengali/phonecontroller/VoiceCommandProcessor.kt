@@ -220,7 +220,7 @@ object VoiceCommandProcessor {
         if (GALLERY.any { text.contains(it) }) return VoiceCommand.OpenGallery
 
         // Notes
-        if (NOTES_SAVE.any { text.contains(it) }) return VoiceCommand.OpenNotes
+        if (NOTES_SAVE.any { text.contains(it) }) return VoiceCommand.SaveNote(text)
         if (NOTES_OPEN.any { text.contains(it) }) return VoiceCommand.OpenNotes
 
         // System info

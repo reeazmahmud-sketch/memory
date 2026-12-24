@@ -79,6 +79,7 @@ abstract class BaseVoiceActivity : AppCompatActivity() {
             }
             override fun onError(error: Int) {
                 isListening = false
+                AloLogger.logSpeechError(error)
                 val msg = when (error) {
                     SpeechRecognizer.ERROR_NO_MATCH,
                     SpeechRecognizer.ERROR_SPEECH_TIMEOUT -> getString(R.string.voice_not_understood)
