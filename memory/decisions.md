@@ -85,3 +85,8 @@ things are built the way they are.
 - **What went wrong:** `private lateinit var recognizer: SpeechRecognizer` — if `setupSpeechRecognizer()` is bypassed (e.g. `isRecognitionAvailable` is false), any later call to `recognizer.xxx()` throws `UninitializedPropertyAccessException`.
 - **Correct way:** Use `private var recognizer: SpeechRecognizer? = null` and guard all call sites with `?.`. Always call `SpeechRecognizer.isRecognitionAvailable(context)` before creating the recognizer.
 - **Why it matters:** Budget Android devices (RealMe, Tecno, Itel) may not have Google Speech configured. The app must degrade gracefully to tap-only mode instead of crashing.
+
+## 2026-12-24 — Telling user to run commands manually without checking Desktop Commander first
+- **What went wrong:** When the APK artifact download failed (network block) and the user asked why I couldn't push to their phone, I immediately told them to run commands manually — without first calling `list_computer_folders` to check if Desktop Commander (Remote Control) was attached to their Mac.
+- **Correct way:** ALWAYS call `list_computer_folders` before telling any user to run commands manually. If the Mac is attached, run the commands there via Desktop Commander. Only fall back to manual instructions when `list_computer_folders` returns empty or the machine shows `"online": false`.
+- **Why it matters:** The whole point of the agent is autonomy. Handing work back to the user when a tool could do it is a failure mode, not a limitation. The check is free and takes one tool call.

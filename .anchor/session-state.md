@@ -1,6 +1,6 @@
 # Session state (auto-saved — last known reality)
 
-_Updated: 2026-12-24 17:42:45_  ·  branch: `claude/magical-dirac-ymv599`
+_Updated: 2026-12-24 17:43:01_  ·  branch: `claude/magical-dirac-ymv599`
 
 ## Uncommitted changes
 ```
@@ -15,6 +15,7 @@ Diff stat:
 
 ## Recent commits
 ```
+7e599e1 chore: update session state checkpoint
 68b3f12 chore: update session state checkpoint
 63aa094 chore: trigger fresh ALO APK build
 ab4e7bb chore: update session state checkpoint
@@ -22,7 +23,6 @@ ab4e7bb chore: update session state checkpoint
 4864a29 chore: update session state checkpoint
 64d76c9 feat: update app icon to lotus-sun-swirl logo
 255526a chore: update session state checkpoint
-0332501 fix: use raw string for EXTRA_SPEECH_INPUT_MAXIMUM_LENGTH_MILLIS
 ```
 
 ## Resume
