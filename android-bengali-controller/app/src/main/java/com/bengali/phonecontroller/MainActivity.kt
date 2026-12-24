@@ -166,7 +166,7 @@ class MainActivity : AppCompatActivity() {
             putExtra(RecognizerIntent.EXTRA_LANGUAGE_PREFERENCE, language)
             putExtra(RecognizerIntent.EXTRA_ONLY_RETURN_LANGUAGE_PREFERENCE, false)
             if (maxTimeoutMs > 0) {
-                putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_MAXIMUM_LENGTH_MILLIS, maxTimeoutMs)
+                putExtra("android.speech.extra.SPEECH_INPUT_MAXIMUM_LENGTH_MILLIS", maxTimeoutMs)
             }
         }
         try { recognizer?.startListening(intent) } catch (_: Exception) { restart() }
