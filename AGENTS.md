@@ -4,23 +4,21 @@
 ## Session Learnings (auto-updated by handoff)
 
 ### Implicit Rules
-- Dev branch: claude/sleepy-darwin-rutj75 — all commits go here, never main.
-- MCP server canonical name: TGS (The Gateway Server) — never 'agentmemory' or 'gateway-server'.
-- agentmemory-mcp globally installed at /opt/node22/lib/node_modules/@agentmemory/mcp.
-- Stop hook enforces no uncommitted/unpushed files — always git add + commit + push before session end.
-- tools/.auth_config.json is gitignored — never commit the hashed master passphrase.
-- The Weaver Engine four pillars: Gateway, Modules Weaver, Memory Weaver / The Library, Lollipop.
-- TITANS daemon runs on Mac at 127.0.0.1:8766; Library gateway has been down since Nov 24 2026.
-- 08-AGENTS workspace lives on Mac at /Users/reeazmahmud/THE-WEAVER-ENGINE-WORKSPACE/THE-WEAVER-ENGINE-V4.0.1-LATEST/UNIVERSAL-MODULES-WEAVER/08-AGENTS.
-- Survey rule: nothing is built, modified, or authorized by a survey document — each agent step needs explicit go.
+- Dev branch: claude/magical-dirac-ymv599 — never push to main
+- Every new file must start with header from memory/file-creation-headers-template.md
+- Mistake logging mandatory in memory/decisions.md before moving on
+- No dates/versions in filenames — metadata in header only
+- No numbers in folder names
+- MCP server canonical name: TGS (The Gateway Server)
+- minSdk 26, targetSdk 34, Android Go Edition (RealMe RMX3231 API 30)
+- GitHub Actions builds APK on every push — artifact name ALO-app-debug
+- Stop hook enforces no uncommitted/unpushed files always
 
 ### Key Decisions
-- Decision: Name system 'The Weaver Engine' — Reason: User's chosen name for overall agent+memory orchestration.
-- Decision: MCP server named TGS (The Gateway Server) — Reason: User rejected 'agentmemory' and 'gateway-server'; settled on TGS. Registered in /root/.claude/settings.json as mcpServers.TGS.
-- Decision: agentmemory v0.9.37 as semantic backend (Librarian) — Reason: BM25+vector+graph hybrid search; globally installed via npm.
-- Decision: memory/FACTS.md as persistent ground truth, memory/decisions.md as ADL — Reason: Broken startup hook references; now fixed by creating both files.
-- Decision: 3-tier admin auth in password generator — Reason: User specified fingerprint/MacBook/iOS/iCloud auth. Implemented Touch ID (pyobjc) → iCloud Keychain (security CLI) → SHA-256 master passphrase in gitignored .auth_config.json.
-- Decision: Deferred Ollama integration and AI Agent Lord — Reason: Marked as roadmap; not yet authorized.
-- Decision: 08-AGENTS survey filed to memory/08-AGENTS-production-readiness.md — Reason: Scout's 12-04-2026 survey of 40 agent workspaces; 0 production-ready; critical context for Weaver Engine planning.
+- Decision: AloWakeWordService uses FOREGROUND_SERVICE_MICROPHONE + START_STICKY — Reason: Android 14 requires microphone foreground type; START_STICKY ensures service restarts if killed.
+- Decision: EXTRA_SPEECH_INPUT_MAXIMUM_LENGTH_MILLIS as raw string not constant — Reason: constant is API 33 only; raw string works all API levels.
+- Decision: FreeSerifBoldItalic.ttf for icon signature — Reason: Google Fonts URL returned HTML redirect not TTF; system font at /usr/share/fonts/truetype/freefont/ worked reliably.
+- Decision: incident doc in memory/incidents/ — Reason: permanent reference for all future agents on what cloud containers can/cannot do for Android deployment.
+- Decision: always call list_computer_folders before handing manual work to user — Reason: mistake logged; Desktop Commander may be attached and can run commands autonomously on user Mac.
 
 <!-- handoff:learnings:end -->
